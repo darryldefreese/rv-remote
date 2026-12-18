@@ -1,0 +1,2684 @@
+[
+  {
+    "signalId": 94,
+    "description": "Interior Temp Sensor",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 22,
+    "dataType": 1,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 61,
+    "description": "Increase Setpoint Temp",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 62,
+    "description": "Decrease Setpoint Temp",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 71,
+    "description": "Setpoint Temp Value: Heat",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 0,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 164,
+    "description": "Temp Sensor Error Text",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 91,
+    "description": "Stow/Away Mode",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 99,
+    "description": "Fuse Trip Navigation Button",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 1,
+    "description": "All Interior Lights ON",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 2,
+    "description": "All Interior Lights OFF",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 3,
+    "description": "All Exterior Lights ON",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 4,
+    "description": "All Exterior Lights OFF",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 5,
+    "description": "Accent Lights Dimmer",
+    "type": 0,
+    "channelType": 3,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 6,
+    "description": "Accent Lights Button",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 7,
+    "description": "Galley Lights",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 8,
+    "description": "Reading Lights",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 9,
+    "description": "Floor Lights",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 10,
+    "description": "Compartment Lights",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 11,
+    "description": "Ceiling Accent Lights Dimmer",
+    "type": 0,
+    "channelType": 3,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 12,
+    "description": "Ceiling Accent Lights Button",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 15,
+    "description": "Awning Lights Dimmer",
+    "type": 0,
+    "channelType": 3,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 16,
+    "description": "Awning Lights Button",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 13,
+    "description": "Ceiling Lights Dimmer",
+    "type": 0,
+    "channelType": 3,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 14,
+    "description": "Ceiling Lights Button",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 17,
+    "description": "Cabinet Lights Dimmer",
+    "type": 0,
+    "channelType": 3,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 18,
+    "description": "Cabinet Lights Button",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 19,
+    "description": "Porch Light Dimmer",
+    "type": 0,
+    "channelType": 3,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 20,
+    "description": "Porch Light Button",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 26,
+    "description": "Bathroom Light Dimmer",
+    "type": 0,
+    "channelType": 3,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 27,
+    "description": "Bathroom Light Button",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 32,
+    "description": "Outside Step Lights Dimmer",
+    "type": 0,
+    "channelType": 3,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 33,
+    "description": "Outside Step Light Button",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 162,
+    "description": "Ceiling Light Dim Increase",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 163,
+    "description": "Ceiling Light Dim Decrease",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 169,
+    "description": "Accent Light Global Selection",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 170,
+    "description": "Ceiling Accent Lights Global Selection",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 171,
+    "description": "Ceiling Lights Global Selection",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 172,
+    "description": "Cabinet Lights: Global Selection",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 173,
+    "description": "Bathroom Light: Global Selection",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 174,
+    "description": "Reading Lights: Global Selection",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 175,
+    "description": "Galley Lights: Global Selection",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 176,
+    "description": "Floor Lights: Global Selection",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 177,
+    "description": "Porch Light Global Selection",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 178,
+    "description": "Awning Light: Global Selection",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 179,
+    "description": "Outside Step Light: Global Selection",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 180,
+    "description": "Compartment Light: Global Selection",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 63,
+    "description": "Cool Mode: Premier",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 64,
+    "description": "Dry Mode: Premier",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 65,
+    "description": "Fan Mode: Premier",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 66,
+    "description": "Fan Low: Premier",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 67,
+    "description": "Fan Trubo: Premier",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 68,
+    "description": "HVAC off: Premier",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 69,
+    "description": "Fan High: Premier",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 70,
+    "description": "AC Mode Button: Premier",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 72,
+    "description": "Fan Mode Button",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 73,
+    "description": "Fan Auto: Premier ",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 74,
+    "description": "Heat Mode: Premier",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 75,
+    "description": "Swing Button",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 76,
+    "description": "TEST; Fan Speed Rotary State",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 0,
+    "dataType": 4,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 184,
+    "description": "Call for Cool Indicator",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 185,
+    "description": "Call for Heat Indicator",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 50,
+    "description": "Fan speed button",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 51,
+    "description": "Fan speed low",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 52,
+    "description": "Fan speed medium",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 53,
+    "description": "Fan speed high",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 54,
+    "description": "Fan speed OFF",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 55,
+    "description": "Rain sensor indicator",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 56,
+    "description": "Open fan lid button",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 57,
+    "description": "Close fan lid button",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 58,
+    "description": "Exhaust fan direction button",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 1
+  },
+  {
+    "signalId": 59,
+    "description": "Intake fan direction button",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 1
+  },
+  {
+    "signalId": 60,
+    "description": "Fan transition indicator",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 24,
+    "description": "MaxxAir Fan: Global On/Off",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 1
+  },
+  {
+    "signalId": 77,
+    "description": "Diesel",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 78,
+    "description": "Electric",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 79,
+    "description": "Both",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 80,
+    "description": "Off",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 81,
+    "description": "Off Feedback",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 82,
+    "description": "Diesel Feedback",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 83,
+    "description": "Electric Feedback",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 84,
+    "description": "Both Feedback",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 85,
+    "description": "Channel 85",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 0,
+    "dataType": 4,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 86,
+    "description": "Heater Mode",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 0,
+    "dataType": 4,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 87,
+    "description": "Zone 1 Room Heat On/Off",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 88,
+    "description": "Channel 88",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 92,
+    "description": "Channel 92",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 0,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 93,
+    "description": "Channel 93",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 0,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 95,
+    "description": "Hot Water Priority",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 98,
+    "description": "Channel 98",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 89,
+    "description": "Timberline Diesel On/Off",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 1
+  },
+  {
+    "signalId": 90,
+    "description": "Timberline Electric On/Off",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 1
+  },
+  {
+    "signalId": 113,
+    "description": "Water Setpoint Temp",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 22,
+    "dataType": 1,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 114,
+    "description": "Water Heater Water Temp",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 22,
+    "dataType": 1,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 115,
+    "description": "Burner Status - ON",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 116,
+    "description": "Element Status - ON",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 117,
+    "description": "Burner Status - STBY",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 118,
+    "description": "Element Status - OFF",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 100,
+    "description": "DC Voltage",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 27,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 101,
+    "description": "DC Current",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 6,
+    "dataType": 1,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 102,
+    "description": "SOC",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 14,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 103,
+    "description": "Time Remaining",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 0,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 104,
+    "description": "Engine RPM",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 19,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 105,
+    "description": "Charge Current",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 6,
+    "dataType": 3,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 106,
+    "description": "Charge Voltage",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 27,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 200,
+    "description": "Bulk Charger 1",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 201,
+    "description": "Absorption Charger 1",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 202,
+    "description": "Float Charger 1",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 203,
+    "description": "Overcharge Charger 1",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 204,
+    "description": "*Equalize Charger 1",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 205,
+    "description": "Charger Voltage Output",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 27,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 206,
+    "description": "Charger Current Output",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 6,
+    "dataType": 3,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 207,
+    "description": "*Charger Temperature",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 0,
+    "dataType": 3,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 208,
+    "description": "Charger WARNING",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 210,
+    "description": "Disabled Charger 1 Status Operating State ",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 211,
+    "description": "Power Control: Charger/Inverter ON",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 212,
+    "description": "Power Control: Charger/Inverter OFF",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 213,
+    "description": "GFX -  HIDE CHARGER1 OFF TEXT",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 214,
+    "description": "GFX - HIDE CHARGER1 ON TEXT",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 215,
+    "description": "GFX - HIDE CHARGER1 ONLY TEXT",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 216,
+    "description": "GFX - HIDE CHARGER INVERTER ONLY TEXT",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 217,
+    "description": "Power Control: Charger Only",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 218,
+    "description": "Main House Battery Bank (1) - DC Voltage ",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 27,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 219,
+    "description": "Main House Battery Bank (1)- DC Current",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 6,
+    "dataType": 1,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 220,
+    "description": "Main House Battery Bank (1) - Priority Code [Debug Info]",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 0,
+    "dataType": 4,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 221,
+    "description": "Load - DC Voltage",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 27,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 222,
+    "description": "Main House State Of Charge",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 14,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 223,
+    "description": "Main Battery TEMPERATURE",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 0,
+    "dataType": 3,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 224,
+    "description": "DC out calculated Watts",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 0,
+    "dataType": 3,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 225,
+    "description": "Main House Battery Bank Power",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 0,
+    "dataType": 1,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 226,
+    "description": "Time Duration",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 24,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 227,
+    "description": "MainHouse Time Remaining",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 23,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 228,
+    "description": "Main House Time Remaining is to EMPTY",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 229,
+    "description": "Main House State Of Health",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 14,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 230,
+    "description": "Main House Capacity Remain",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 0,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 231,
+    "description": "Charger AC Input - Voltage",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 27,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 232,
+    "description": "Charger AC Input - Current",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 6,
+    "dataType": 3,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 233,
+    "description": "Charger AC Input - Freq",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 11,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 234,
+    "description": "Inverter AC Output - Voltage",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 27,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 235,
+    "description": "Inverter AC Output - Current",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 6,
+    "dataType": 3,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 236,
+    "description": "Inverter AC Output - Frequency",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 11,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 237,
+    "description": "Charger Shore Current Limit Value",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 6,
+    "dataType": 4,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 238,
+    "description": "Shore Limit Increase Button",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 239,
+    "description": "Shore Limit Decrease Button",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 240,
+    "description": "Invert Indicator ",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 241,
+    "description": "AC Passthrough",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 242,
+    "description": "APS Only",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 243,
+    "description": "Waiting to Invert",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 244,
+    "description": "Load Sense",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 245,
+    "description": "Generator vs Shore Status",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 247,
+    "description": "Time Remaining to Empty (Red) (Hours)",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 248,
+    "description": "Over-Current State Indicator",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 249,
+    "description": "Battery Temp Warning",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 250,
+    "description": "Battery SOC >20% Warning",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 6,
+    "dataType": 1,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 251,
+    "description": "ATS Line 1 Voltage",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 27,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 253,
+    "description": "ATS Line 1 Current",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 6,
+    "dataType": 3,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 255,
+    "description": "ATS Open To Neutral",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 256,
+    "description": "ATS Open to Common",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 257,
+    "description": "ATS Open To Ground",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 258,
+    "description": "ATS Low Voltage",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 259,
+    "description": "ATS High Voltage",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 260,
+    "description": "Channel 179",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 119,
+    "description": "Channel 119",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 1
+  },
+  {
+    "signalId": 120,
+    "description": "Solar1 Charge Voltage: Setting",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 27,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 121,
+    "description": "Solar 1 Charge Current: Setting",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 6,
+    "dataType": 3,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 122,
+    "description": "Solar 1 Charge Percentage",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 14,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 123,
+    "description": "Solar 1 Status 1",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 124,
+    "description": "Solar 1 Status 2 ",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 125,
+    "description": "Solar Today Ah to Battery",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 0,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 126,
+    "description": "Solar Yesterday Ah to Battery",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 0,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 127,
+    "description": "2-Day Ago Ah to Battery",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 0,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 128,
+    "description": "Solar Last 7 days amp hours to battery",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 0,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 129,
+    "description": "Solar Cumulative Power Generation (Kwh)",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 130,
+    "description": "Solar Total # of Operating days",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 0,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 131,
+    "description": "Solar 1 Array Measured Voltage",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 27,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 132,
+    "description": "Solar Array Measured Input Current",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 6,
+    "dataType": 3,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 133,
+    "description": "Solar: Clear History",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 134,
+    "description": "Solar Watts",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 0,
+    "dataType": 1,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 28,
+    "description": "Channel 28",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 0,
+    "dataType": 3,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 161,
+    "description": "ATS Line 1 Frequency",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 11,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 165,
+    "description": "AC Comp/Hp Shed Indicator",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 166,
+    "description": "Cooktop Shed Indicator",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 167,
+    "description": "Mircowave Shed Indicator",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 261,
+    "description": "House Battery Indicator",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 209,
+    "description": "Time Remaining to full (Green) (Hours)",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 262,
+    "description": "Battery Protection Countdown",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 24,
+    "dataType": 4,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 168,
+    "description": "Time Remaining to Empty (Red) (Min)",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 0,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 181,
+    "description": "Time Remaining to full (Green) (Min)",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 0,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 182,
+    "description": "Time Remianing Hour Unit",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 183,
+    "description": "Time Remaining Min Unit",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 96,
+    "description": "Solar: Measure Battery Voltage",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 27,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 97,
+    "description": "Solar: Current to Battery",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 6,
+    "dataType": 3,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 140,
+    "description": "Solar Active Indicator",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 278,
+    "description": "Solar Booster COM Indicator",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 29,
+    "description": "Tank Heaters",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 21,
+    "description": "Fresh Water Tank %",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 14,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 22,
+    "description": "Grey Water Tank %",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 14,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 23,
+    "description": "Black Water Tank %",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 14,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 25,
+    "description": "Water Pump",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 188,
+    "description": "Fresh Tank Sender % (SCAD)",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 14,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 189,
+    "description": "Grey Tank Sender % (SCAD)",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 14,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 190,
+    "description": "Black Tank Sender % (SCAD)",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 14,
+    "dataType": 2,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 263,
+    "description": "Freshwater SCAD: Sender Initializing",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 264,
+    "description": "Freshwater SCAD: Sensor Tapes disconnected or faulty wiring",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 265,
+    "description": "Freshwater SCAD: Other Sensor Error (Refer to Blinking)",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 266,
+    "description": "Freshwater SCAD: Calibartion Incomplete",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 267,
+    "description": "Grey water SCAD: Sender Initializing",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 268,
+    "description": "Grey water SCAD: Sensor Tapes disconnected or faulty wiring",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 269,
+    "description": "Grey water SCAD: Other Sensor Error (Refer to Blinking)",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 270,
+    "description": "Grey water SCAD: Calibartion Incomplete",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 271,
+    "description": "Black Tank SCAD: Sender Initializing",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 272,
+    "description": "Black Tank SCAD: Sensor Tapes disconnected or faulty wiring",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 273,
+    "description": "Black Tank SCAD: Other Sensor Error (Refer to Blinking)",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 274,
+    "description": "Black Tank SCAD: Calibartion Incomplete",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 275,
+    "description": "Freshwater Error - Nav Button",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 276,
+    "description": "GreyWater Error - Nav Button",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 277,
+    "description": "Black Tank Error - Nav Button",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 301,
+    "description": "Fresh Tank Inverted",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 186,
+    "description": "Grey Tank Inverted",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 191,
+    "description": "Black Tank Invert",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 302,
+    "description": "SCAD Sender Power",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 34,
+    "description": "Awning Extend",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 35,
+    "description": "Awnign Retract",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 30,
+    "description": "Power Screen Up",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 31,
+    "description": "Power Screen Down",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 36,
+    "description": "Slide Door Shade Up",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 37,
+    "description": "Slide Door Shade Down",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 38,
+    "description": "P/S Rear Shade Up",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 39,
+    "description": "P/S Rear Shade Down",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 40,
+    "description": "Rear Door Shade Up",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 41,
+    "description": "Rear Door Shade Down",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 42,
+    "description": "D/S Rear Shade Up",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 43,
+    "description": "D/S Rear Shade Down",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 44,
+    "description": "D/S Front Shade Up",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 45,
+    "description": "D/S Front Shade Down",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 46,
+    "description": "D/S Ottoman Extend",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 47,
+    "description": "D/S Ottoman Retract",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 48,
+    "description": "P/S Ottoman Extend",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 49,
+    "description": "P/S Ottoman Retract",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 107,
+    "description": "Sofa Up",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 108,
+    "description": "Sofa Down",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 109,
+    "description": "D/S or P/S Mid Shade Up",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 110,
+    "description": "D/S or P/S Mid Shade Down",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 111,
+    "description": "Master Blinds: Up",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 112,
+    "description": "Master Blinds: Down",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 135,
+    "description": "OEM Option: Timberline Heater",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 136,
+    "description": "OEM Option: MaxxAir Fan",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 137,
+    "description": "OEM Option: D/S Ottoman",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 139,
+    "description": "OEM Option: Power Sofa",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 138,
+    "description": "OEM Option: P/S Ottoman",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 141,
+    "description": "OEM Option: P/S Mid Shade",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 142,
+    "description": "OEM Option: D/S Front Shade",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 143,
+    "description": "OEM Option: LP Gas",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 144,
+    "description": "OEM Option: Ceiling Lights",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 145,
+    "description": "OEM Option: Galley Lights",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 146,
+    "description": "OEM Option: Floor Lights",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 147,
+    "description": "OEM Option: Bathroom Lights",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 148,
+    "description": "OEM Option: Porch Lights",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 149,
+    "description": "OEM Option: Awning Lights",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 150,
+    "description": "OEM Option: Ceiling Accent Lights",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 151,
+    "description": "OEM Option: Cabinet Lights",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 152,
+    "description": "OEM Option: Reading Lights",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 153,
+    "description": "OEM Option: Outside Step Lights",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 154,
+    "description": "OEM Option: Compartment Lights",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 155,
+    "description": "OEM Option: Accent Lights",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 156,
+    "description": "Timberline Text Hide",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 157,
+    "description": "MaxxAir Fan: Not Selected Layer Hide",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 158,
+    "description": "LP Text Hide",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 160,
+    "description": "P/S Mid Shade: Text Hide",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 187,
+    "description": "OEM Option: RVC Tank Sender",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 159,
+    "description": "OEM Option: Solar Booster Information",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 299,
+    "description": "Solar Booster Info: Selected",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 300,
+    "description": "Solar Booster Info: Not Selected",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 192,
+    "description": "OEM Option: Integrated Audio Control",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 193,
+    "description": "Audio Control: Not Selected Page Hide",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 194,
+    "description": "OEM Option: Motorized Blinds",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 196,
+    "description": "Motorized Blinds: Not Selected Page Hide",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 198,
+    "description": "Audio Control: Selected Filler Hide",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 199,
+    "description": "Motorized Blinds: Selected Filler Hide",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 195,
+    "description": "Blinds Nav Button W/out Audio",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 197,
+    "description": "Blinds Nav Button W/out Audio Filler Hide",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 280,
+    "description": "Fusion On/Off",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 1
+  },
+  {
+    "signalId": 281,
+    "description": "Fusion: AM Selection",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 282,
+    "description": "Fusion: FM Selection",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 283,
+    "description": "Fusion: Bluetooth Selection",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 284,
+    "description": "Fusion: Optical Selection",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 285,
+    "description": "Global Volume Increase",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 286,
+    "description": "Global Volume Decrease",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 287,
+    "description": "Zone 1 Volume Increase",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 288,
+    "description": "Zone 1 Volume Decrease",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 289,
+    "description": "Zone 1 Volume",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 0,
+    "dataType": 4,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 290,
+    "description": "Zone 2 Volume Increase",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 291,
+    "description": "Zone 2 Volume Decrease",
+    "type": 0,
+    "channelType": 1,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 292,
+    "description": "Zone 2 Volume",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 0,
+    "dataType": 4,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 293,
+    "description": "Fusion: Play/Pause",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 1
+  },
+  {
+    "signalId": 294,
+    "description": "Fusion: Mute",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 1
+  },
+  {
+    "signalId": 295,
+    "description": "FM Radio Frequency",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 11,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 296,
+    "description": "Rev/Back",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 297,
+    "description": "Fwd/Skip",
+    "type": 0,
+    "channelType": 0,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  },
+  {
+    "signalId": 298,
+    "description": "AM Radio Frequency",
+    "type": 0,
+    "channelType": 5,
+    "dataItemFormatType": 0,
+    "dataType": 0,
+    "channelSettingType": 0
+  }
+]

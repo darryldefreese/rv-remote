@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>RV Remote</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.1</string>
+	<key>CFBundleVersion</key>
+	<string>10</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<!-- Required because the app is portrait-only (not all orientations). -->
+	<key>UIRequiresFullScreen</key>
+	<true/>
+	<key>UILaunchScreen</key>
+	<dict/>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<!-- Default controller address (host:port) until one is saved in Settings.
+	     Comes from RV_DEFAULT_CONTROLLER_HOST in Config.xcconfig / Config.local.xcconfig. -->
+	<key>RVDefaultControllerHost</key>
+	<string>$(RV_DEFAULT_CONTROLLER_HOST)</string>
+	<!-- Needed when the phone is on the RV's own Wi-Fi (iOS local network privacy prompt). -->
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>RV Remote connects to your RV's Garmin controller on the local network.</string>
+	<!-- The controller only speaks plain http:// and ws://. Since iOS 17, ATS blocks bare IP
+	     addresses unless they are listed here (exact IP or CIDR range; no port).
+	     192.168.0.0/16 covers the RV LAN if the controller's address changes;
+	     100.64.0.0/10 covers Tailscale addresses. NSAllowsArbitraryLoads is NOT used. -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+		<key>NSExceptionDomains</key>
+		<dict>
+			<key>192.168.0.0/16</key>
+			<dict>
+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
+				<true/>
+			</dict>
+			<key>100.64.0.0/10</key>
+			<dict>
+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
+				<true/>
+			</dict>
+		</dict>
+	</dict>
+</dict>
+</plist>

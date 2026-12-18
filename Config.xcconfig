@@ -1,0 +1,19 @@
+// Shared build settings for RV Remote (referenced by project.yml for Debug and Release).
+//
+// Private, per-developer values (Apple Developer Team ID, bundle identifier, default
+// controller address) belong in Config.local.xcconfig, which is gitignored.
+// Copy Config.local.xcconfig.example to Config.local.xcconfig and edit it.
+// The optional include below means the project still builds when that file is absent.
+
+// Apple Developer Team ID used for code signing. Empty = pick your team in
+// Xcode > Signing & Capabilities.
+DEVELOPMENT_TEAM =
+
+// Bundle identifier of the iOS app (the Mac Catalyst one is derived from it).
+PRODUCT_BUNDLE_IDENTIFIER = com.example.rvremote.app
+
+// Default controller address (host:port) the app uses until one is saved in Settings.
+// Written into Info.plist as RVDefaultControllerHost.
+RV_DEFAULT_CONTROLLER_HOST = 192.168.1.100:8888
+
+#include? "Config.local.xcconfig"

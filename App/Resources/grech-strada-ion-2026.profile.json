@@ -1,0 +1,1502 @@
+{
+  "profileName": "Grech Strada-ion",
+  "match": {
+    "projectTitle": "Grech RV_Production_Project",
+    "empirBusStudioConfigFileId": "8f7202d2-85ed-49fb-af5c-0196a3348695"
+  },
+  "holdMaxSeconds": 30,
+  "dashboard": {
+    "interiorTemp": 94,
+    "setpoint": 71,
+    "setpointUp": 61,
+    "setpointDown": 62,
+    "callForCool": 184,
+    "callForHeat": 185,
+    "soc": 222,
+    "batteryVoltage": 218,
+    "batteryCurrent": 219,
+    "batteryPower": 225,
+    "timeRemaining": 227,
+    "fresh": 21,
+    "grey": 22,
+    "black": 23,
+    "waterTemp": 114,
+    "waterPump": 25,
+    "shoreVoltage": 251,
+    "shoreLimit": 237,
+    "inverting": 240,
+    "passthrough": 241,
+    "allInteriorOn": 1,
+    "allInteriorOff": 2,
+    "awningExtend": 34,
+    "awningRetract": 35,
+    "timberlineOff": 81,
+    "timberlineDiesel": 82,
+    "timberlineElectric": 83,
+    "timberlineBoth": 84,
+    "timberlineBurnerOn": 115,
+    "timberlineElementOn": 116,
+    "timberlineElectricAvailable": 90,
+    "timberlineZone1": 87,
+    "timberlineHotWater": 95
+  },
+  "tabs": [
+    {
+      "id": "lights",
+      "title": "Lights",
+      "symbol": "lightbulb.fill",
+      "sections": [
+        {
+          "name": "All Lights",
+          "symbol": "lightbulb.2.fill",
+          "channels": [
+            {
+              "id": 1,
+              "name": "All Interior On",
+              "role": "button",
+              "symbol": "lightbulb.fill"
+            },
+            {
+              "id": 2,
+              "name": "All Interior Off",
+              "role": "button",
+              "symbol": "lightbulb.slash"
+            },
+            {
+              "id": 3,
+              "name": "All Exterior On",
+              "role": "button",
+              "symbol": "light.beacon.max"
+            },
+            {
+              "id": 4,
+              "name": "All Exterior Off",
+              "role": "button",
+              "symbol": "light.beacon.min"
+            }
+          ]
+        },
+        {
+          "name": "Living Area",
+          "interior": true,
+          "symbol": "sofa.fill",
+          "channels": [
+            {
+              "id": 13,
+              "name": "Ceiling",
+              "role": "dimmer",
+              "pair": 14
+            },
+            {
+              "id": 11,
+              "name": "Ceiling Accent",
+              "role": "dimmer",
+              "pair": 12
+            },
+            {
+              "id": 5,
+              "name": "Accent",
+              "role": "dimmer",
+              "pair": 6
+            },
+            {
+              "id": 8,
+              "name": "Reading",
+              "role": "switch"
+            },
+            {
+              "id": 9,
+              "name": "Floor",
+              "role": "switch"
+            }
+          ]
+        },
+        {
+          "name": "Galley",
+          "interior": true,
+          "symbol": "fork.knife",
+          "channels": [
+            {
+              "id": 7,
+              "name": "Galley",
+              "role": "switch"
+            },
+            {
+              "id": 17,
+              "name": "Cabinet",
+              "role": "dimmer",
+              "pair": 18
+            }
+          ]
+        },
+        {
+          "name": "Bathroom",
+          "interior": true,
+          "symbol": "shower.fill",
+          "channels": [
+            {
+              "id": 26,
+              "name": "Bathroom",
+              "role": "dimmer",
+              "pair": 27
+            }
+          ]
+        },
+        {
+          "name": "Outside",
+          "symbol": "tree.fill",
+          "channels": [
+            {
+              "id": 19,
+              "name": "Porch",
+              "role": "dimmer",
+              "pair": 20
+            },
+            {
+              "id": 15,
+              "name": "Awning Light",
+              "role": "dimmer",
+              "pair": 16
+            },
+            {
+              "id": 32,
+              "name": "Entry Step",
+              "role": "dimmer",
+              "pair": 33
+            },
+            {
+              "id": 10,
+              "name": "Compartment",
+              "role": "switch"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "climate",
+      "title": "Climate",
+      "symbol": "thermometer.medium",
+      "sections": [
+        {
+          "name": "Air Conditioner",
+          "symbol": "snowflake",
+          "channels": [
+            {
+              "id": 68,
+              "name": "Off",
+              "role": "mode",
+              "symbol": "power"
+            },
+            {
+              "id": 63,
+              "name": "Cool",
+              "role": "mode",
+              "symbol": "snowflake"
+            },
+            {
+              "id": 74,
+              "name": "Heat",
+              "role": "mode",
+              "symbol": "flame"
+            },
+            {
+              "id": 64,
+              "name": "Dry",
+              "role": "mode",
+              "symbol": "humidity"
+            },
+            {
+              "id": 65,
+              "name": "Fan Only",
+              "role": "mode",
+              "symbol": "fan"
+            },
+            {
+              "id": 184,
+              "name": "Calling for Cool",
+              "role": "indicator",
+              "alwaysVisible": true
+            },
+            {
+              "id": 185,
+              "name": "Calling for Heat",
+              "role": "indicator",
+              "alwaysVisible": true
+            }
+          ]
+        },
+        {
+          "name": "A/C Fan",
+          "symbol": "fan",
+          "footer": "Fan controls appear when the A/C is on, as on the Garmin screen.",
+          "channels": [
+            {
+              "id": 72,
+              "name": "Fan Speed",
+              "role": "cycle",
+              "symbol": "fan",
+              "options": [
+                {
+                  "id": 73,
+                  "name": "Auto"
+                },
+                {
+                  "id": 66,
+                  "name": "Low"
+                },
+                {
+                  "id": 69,
+                  "name": "High"
+                }
+              ]
+            },
+            {
+              "id": 67,
+              "name": "Turbo",
+              "role": "button",
+              "symbol": "wind",
+              "requires": 72
+            },
+            {
+              "id": 75,
+              "name": "Swing",
+              "role": "switch",
+              "symbol": "arrow.left.and.right"
+            }
+          ]
+        },
+        {
+          "name": "Timberline Heat",
+          "symbol": "flame.fill",
+          "footer": "Electric modes need 30 A shore power; the controller hides them otherwise.",
+          "channels": [
+            {
+              "id": 80,
+              "name": "Off",
+              "role": "mode",
+              "status": 81
+            },
+            {
+              "id": 77,
+              "name": "Diesel",
+              "role": "mode",
+              "status": 82
+            },
+            {
+              "id": 78,
+              "name": "Electric",
+              "role": "mode",
+              "status": 83,
+              "requires": 90
+            },
+            {
+              "id": 79,
+              "name": "Diesel + Electric",
+              "role": "mode",
+              "status": 84,
+              "requires": 90
+            },
+            {
+              "id": 87,
+              "name": "Heater",
+              "role": "switch"
+            },
+            {
+              "id": 95,
+              "name": "Hot Water Priority",
+              "role": "switch"
+            },
+            {
+              "id": 114,
+              "name": "Water Temperature",
+              "role": "sensor"
+            },
+            {
+              "id": 113,
+              "name": "Water Setpoint",
+              "role": "sensor"
+            },
+            {
+              "id": 115,
+              "name": "Burner On",
+              "role": "indicator"
+            },
+            {
+              "id": 116,
+              "name": "Element On",
+              "role": "indicator",
+              "requires": 90
+            },
+            {
+              "id": 118,
+              "name": "Element Off",
+              "role": "indicator",
+              "requires": 90
+            }
+          ]
+        },
+        {
+          "name": "MaxxAir Fan",
+          "symbol": "fan.ceiling",
+          "channels": [
+            {
+              "id": 24,
+              "name": "Fan",
+              "role": "switch"
+            },
+            {
+              "id": 50,
+              "name": "Speed",
+              "role": "cycle",
+              "symbol": "gauge.with.dots.needle.33percent",
+              "options": [
+                {
+                  "id": 54,
+                  "name": "Off"
+                },
+                {
+                  "id": 51,
+                  "name": "Low"
+                },
+                {
+                  "id": 52,
+                  "name": "Medium"
+                },
+                {
+                  "id": 53,
+                  "name": "High"
+                }
+              ]
+            },
+            {
+              "id": 56,
+              "name": "Open Lid",
+              "role": "button",
+              "symbol": "arrow.up.to.line"
+            },
+            {
+              "id": 57,
+              "name": "Close Lid",
+              "role": "button",
+              "symbol": "arrow.down.to.line"
+            },
+            {
+              "id": 58,
+              "name": "Exhaust",
+              "role": "switch"
+            },
+            {
+              "id": 59,
+              "name": "Intake",
+              "role": "switch"
+            },
+            {
+              "id": 55,
+              "name": "Rain Detected",
+              "role": "indicator"
+            },
+            {
+              "id": 60,
+              "name": "Lid Moving",
+              "role": "indicator",
+              "active": "available"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "title": "Systems",
+      "symbol": "bolt.batteryblock.fill",
+      "sections": [
+        {
+          "name": "Water",
+          "symbol": "drop.fill",
+          "channels": [
+            {
+              "id": 25,
+              "name": "Water Pump",
+              "role": "switch"
+            },
+            {
+              "id": 29,
+              "name": "Tank Heaters",
+              "role": "switch"
+            },
+            {
+              "id": 21,
+              "name": "Fresh",
+              "role": "sensor"
+            },
+            {
+              "id": 22,
+              "name": "Grey",
+              "role": "sensor"
+            },
+            {
+              "id": 23,
+              "name": "Black",
+              "role": "sensor"
+            },
+            {
+              "id": 188,
+              "name": "Fresh (SCAD sender)",
+              "role": "sensor"
+            },
+            {
+              "id": 189,
+              "name": "Grey (SCAD sender)",
+              "role": "sensor"
+            },
+            {
+              "id": 190,
+              "name": "Black (SCAD sender)",
+              "role": "sensor"
+            }
+          ]
+        },
+        {
+          "name": "Battery",
+          "symbol": "battery.100percent",
+          "channels": [
+            {
+              "id": 222,
+              "name": "State of Charge",
+              "role": "sensor"
+            },
+            {
+              "id": 218,
+              "name": "Voltage",
+              "role": "sensor"
+            },
+            {
+              "id": 219,
+              "name": "Current",
+              "role": "sensor"
+            },
+            {
+              "id": 225,
+              "name": "Power",
+              "role": "sensor"
+            },
+            {
+              "id": 227,
+              "name": "Time Remaining",
+              "role": "sensor"
+            },
+            {
+              "id": 229,
+              "name": "State of Health",
+              "role": "sensor"
+            },
+            {
+              "id": 230,
+              "name": "Capacity Remaining",
+              "role": "sensor"
+            },
+            {
+              "id": 223,
+              "name": "Battery Temperature",
+              "role": "sensor"
+            },
+            {
+              "id": 221,
+              "name": "Load Voltage",
+              "role": "sensor"
+            },
+            {
+              "id": 224,
+              "name": "DC Load Watts",
+              "role": "sensor"
+            },
+            {
+              "id": 248,
+              "name": "Over-Current",
+              "role": "indicator"
+            },
+            {
+              "id": 249,
+              "name": "Temperature Warning",
+              "role": "indicator"
+            },
+            {
+              "id": 250,
+              "name": "Low Charge Warning",
+              "role": "indicator"
+            }
+          ]
+        },
+        {
+          "name": "Charger & Inverter",
+          "symbol": "powerplug.fill",
+          "channels": [
+            {
+              "id": 211,
+              "name": "Charger + Inverter",
+              "role": "mode"
+            },
+            {
+              "id": 217,
+              "name": "Charger Only",
+              "role": "mode"
+            },
+            {
+              "id": 212,
+              "name": "Off",
+              "role": "mode"
+            },
+            {
+              "id": 237,
+              "name": "Shore Current Limit",
+              "role": "sensor"
+            },
+            {
+              "id": 238,
+              "name": "Raise Shore Limit",
+              "role": "button",
+              "symbol": "plus"
+            },
+            {
+              "id": 239,
+              "name": "Lower Shore Limit",
+              "role": "button",
+              "symbol": "minus"
+            },
+            {
+              "id": 205,
+              "name": "Charger Output Voltage",
+              "role": "sensor",
+              "unpluggedName": "Inverter Draw Voltage"
+            },
+            {
+              "id": 206,
+              "name": "Charger Output Current",
+              "role": "sensor",
+              "unpluggedName": "Inverter Draw Current"
+            },
+            {
+              "id": 207,
+              "name": "Charger Temperature",
+              "role": "sensor"
+            },
+            {
+              "id": 231,
+              "name": "AC Input Voltage",
+              "role": "sensor",
+              "requiresShore": true
+            },
+            {
+              "id": 232,
+              "name": "AC Input Current",
+              "role": "sensor",
+              "requiresShore": true
+            },
+            {
+              "id": 233,
+              "name": "AC Input Frequency",
+              "role": "sensor",
+              "requiresShore": true
+            },
+            {
+              "id": 234,
+              "name": "Inverter Output Voltage",
+              "role": "sensor"
+            },
+            {
+              "id": 235,
+              "name": "Inverter Output Current",
+              "role": "sensor"
+            },
+            {
+              "id": 236,
+              "name": "Inverter Output Frequency",
+              "role": "sensor"
+            },
+            {
+              "id": 240,
+              "name": "Inverting",
+              "role": "indicator"
+            },
+            {
+              "id": 241,
+              "name": "AC Passthrough",
+              "role": "indicator",
+              "requiresShore": true
+            },
+            {
+              "id": 243,
+              "name": "Waiting to Invert",
+              "role": "indicator"
+            },
+            {
+              "id": 244,
+              "name": "Load Sense",
+              "role": "indicator"
+            },
+            {
+              "id": 200,
+              "name": "Bulk",
+              "role": "indicator"
+            },
+            {
+              "id": 201,
+              "name": "Absorption",
+              "role": "indicator"
+            },
+            {
+              "id": 202,
+              "name": "Float",
+              "role": "indicator"
+            },
+            {
+              "id": 208,
+              "name": "Charger Warning",
+              "role": "indicator"
+            },
+            {
+              "id": 165,
+              "name": "A/C Load Shed",
+              "role": "indicator"
+            },
+            {
+              "id": 166,
+              "name": "Cooktop Load Shed",
+              "role": "indicator"
+            },
+            {
+              "id": 167,
+              "name": "Microwave Load Shed",
+              "role": "indicator"
+            }
+          ]
+        },
+        {
+          "name": "Shore Power",
+          "symbol": "powercord.fill",
+          "channels": [
+            {
+              "id": 251,
+              "name": "Line Voltage",
+              "role": "sensor"
+            },
+            {
+              "id": 253,
+              "name": "Line Current",
+              "role": "sensor"
+            },
+            {
+              "id": 161,
+              "name": "Line Frequency",
+              "role": "sensor"
+            },
+            {
+              "id": 245,
+              "name": "Shore",
+              "role": "indicator"
+            },
+            {
+              "id": 258,
+              "name": "Low Voltage",
+              "role": "indicator"
+            },
+            {
+              "id": 259,
+              "name": "High Voltage",
+              "role": "indicator"
+            },
+            {
+              "id": 255,
+              "name": "Open Neutral",
+              "role": "indicator"
+            },
+            {
+              "id": 256,
+              "name": "Open Common",
+              "role": "indicator"
+            },
+            {
+              "id": 257,
+              "name": "Open Ground",
+              "role": "indicator"
+            }
+          ]
+        },
+        {
+          "name": "Solar",
+          "symbol": "sun.max.fill",
+          "channels": [
+            {
+              "id": 134,
+              "name": "Solar Power",
+              "role": "sensor"
+            },
+            {
+              "id": 131,
+              "name": "Array Voltage",
+              "role": "sensor"
+            },
+            {
+              "id": 132,
+              "name": "Array Current",
+              "role": "sensor"
+            },
+            {
+              "id": 97,
+              "name": "Current to Battery",
+              "role": "sensor"
+            },
+            {
+              "id": 122,
+              "name": "Charge %",
+              "role": "sensor"
+            },
+            {
+              "id": 140,
+              "name": "Charging",
+              "role": "indicator"
+            }
+          ],
+          "hideIfOnly": [
+            140
+          ]
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "symbol": "ellipsis.circle",
+      "sections": [
+        {
+          "name": "Awning",
+          "symbol": "sun.haze.fill",
+          "footer": "Tap Extend or Retract to start; tap the same button again while it moves to stop. It also stops by itself at the end of travel.",
+          "channels": [
+            {
+              "id": 34,
+              "name": "Awning",
+              "role": "motorToggle",
+              "pair": 35,
+              "labels": [
+                "Extend",
+                "Retract"
+              ],
+              "symbol": "sun.haze.fill"
+            }
+          ]
+        },
+        {
+          "name": "Blinds",
+          "symbol": "blinds.horizontal.closed",
+          "footer": "Raise All Blinds and Lower All Blinds use the controller's Master Blinds command, which moves every blind at once. For one blind, tap Up or Down to start; tap the same direction again while it moves to stop. Otherwise it runs to the end of travel.",
+          "allButtons": true,
+          "channels": [
+            {
+              "id": 111,
+              "name": "All Blinds",
+              "role": "motorToggle",
+              "pair": 112,
+              "labels": [
+                "Raise",
+                "Lower"
+              ],
+              "symbol": "blinds.horizontal.closed",
+              "master": true
+            },
+            {
+              "id": 36,
+              "name": "Slide Door Blind",
+              "role": "motorToggle",
+              "pair": 37,
+              "labels": [
+                "Up",
+                "Down"
+              ],
+              "symbol": "blinds.horizontal.closed"
+            },
+            {
+              "id": 40,
+              "name": "Rear Door Blind",
+              "role": "motorToggle",
+              "pair": 41,
+              "labels": [
+                "Up",
+                "Down"
+              ],
+              "symbol": "blinds.horizontal.closed"
+            },
+            {
+              "id": 42,
+              "name": "Driver Rear Blind",
+              "role": "motorToggle",
+              "pair": 43,
+              "labels": [
+                "Up",
+                "Down"
+              ],
+              "symbol": "blinds.horizontal.closed"
+            },
+            {
+              "id": 38,
+              "name": "Passenger Rear Blind",
+              "role": "motorToggle",
+              "pair": 39,
+              "labels": [
+                "Up",
+                "Down"
+              ],
+              "symbol": "blinds.horizontal.closed"
+            },
+            {
+              "id": 44,
+              "name": "Driver Front Blind",
+              "role": "motorToggle",
+              "pair": 45,
+              "labels": [
+                "Up",
+                "Down"
+              ],
+              "symbol": "blinds.horizontal.closed"
+            },
+            {
+              "id": 109,
+              "name": "Mid Blind",
+              "role": "motorToggle",
+              "pair": 110,
+              "labels": [
+                "Up",
+                "Down"
+              ],
+              "symbol": "blinds.horizontal.closed"
+            },
+            {
+              "id": 30,
+              "name": "Power Screen",
+              "role": "motorToggle",
+              "pair": 31,
+              "labels": [
+                "Up",
+                "Down"
+              ],
+              "symbol": "door.left.hand.open",
+              "excludeFromAll": true
+            }
+          ]
+        },
+        {
+          "name": "Seating",
+          "symbol": "chair.lounge.fill",
+          "footer": "Press and hold to move.",
+          "channels": [
+            {
+              "id": 107,
+              "name": "Sofa Up",
+              "role": "hold"
+            },
+            {
+              "id": 108,
+              "name": "Sofa Down",
+              "role": "hold"
+            },
+            {
+              "id": 46,
+              "name": "Driver Ottoman Out",
+              "role": "hold"
+            },
+            {
+              "id": 47,
+              "name": "Driver Ottoman In",
+              "role": "hold"
+            },
+            {
+              "id": 48,
+              "name": "Passenger Ottoman Out",
+              "role": "hold"
+            },
+            {
+              "id": 49,
+              "name": "Passenger Ottoman In",
+              "role": "hold"
+            }
+          ]
+        },
+        {
+          "name": "Audio",
+          "symbol": "hifispeaker.fill",
+          "channels": [
+            {
+              "id": 280,
+              "name": "Fusion Power",
+              "role": "switch"
+            },
+            {
+              "id": 293,
+              "name": "Play / Pause",
+              "role": "button",
+              "symbol": "playpause.fill"
+            },
+            {
+              "id": 294,
+              "name": "Mute",
+              "role": "switch"
+            },
+            {
+              "id": 296,
+              "name": "Back",
+              "role": "button",
+              "symbol": "backward.fill"
+            },
+            {
+              "id": 297,
+              "name": "Skip",
+              "role": "button",
+              "symbol": "forward.fill"
+            },
+            {
+              "id": 281,
+              "name": "AM",
+              "role": "mode"
+            },
+            {
+              "id": 282,
+              "name": "FM",
+              "role": "mode"
+            },
+            {
+              "id": 283,
+              "name": "Bluetooth",
+              "role": "mode"
+            },
+            {
+              "id": 284,
+              "name": "Optical",
+              "role": "mode"
+            },
+            {
+              "id": 285,
+              "name": "Volume Up",
+              "role": "button",
+              "symbol": "speaker.plus"
+            },
+            {
+              "id": 286,
+              "name": "Volume Down",
+              "role": "button",
+              "symbol": "speaker.minus"
+            },
+            {
+              "id": 289,
+              "name": "Zone 1 Volume",
+              "role": "sensor"
+            },
+            {
+              "id": 292,
+              "name": "Zone 2 Volume",
+              "role": "sensor"
+            },
+            {
+              "id": 287,
+              "name": "Zone 1 Up",
+              "role": "button"
+            },
+            {
+              "id": 288,
+              "name": "Zone 1 Down",
+              "role": "button"
+            },
+            {
+              "id": 290,
+              "name": "Zone 2 Up",
+              "role": "button"
+            },
+            {
+              "id": 291,
+              "name": "Zone 2 Down",
+              "role": "button"
+            },
+            {
+              "id": 295,
+              "name": "FM Frequency",
+              "role": "sensor"
+            },
+            {
+              "id": 298,
+              "name": "AM Frequency",
+              "role": "sensor"
+            }
+          ]
+        },
+        {
+          "name": "Diagnostics",
+          "symbol": "stethoscope",
+          "footer": "Secondary readings the Garmin screen uses internally. Units unconfirmed for raw values.",
+          "channels": [
+            {
+              "id": 102,
+              "name": "SOC (alt. source)",
+              "role": "sensor"
+            },
+            {
+              "id": 100,
+              "name": "DC Voltage (alt.)",
+              "role": "sensor"
+            },
+            {
+              "id": 101,
+              "name": "DC Current (alt.)",
+              "role": "sensor"
+            },
+            {
+              "id": 103,
+              "name": "Time Remaining (alt.)",
+              "role": "sensor"
+            },
+            {
+              "id": 104,
+              "name": "Engine RPM",
+              "role": "sensor"
+            },
+            {
+              "id": 96,
+              "name": "Solar: Battery Voltage",
+              "role": "sensor"
+            },
+            {
+              "id": 247,
+              "name": "To Empty",
+              "role": "sensor"
+            },
+            {
+              "id": 168,
+              "name": "To Empty (minutes part)",
+              "role": "sensor"
+            },
+            {
+              "id": 209,
+              "name": "To Full",
+              "role": "sensor"
+            },
+            {
+              "id": 181,
+              "name": "To Full (minutes part)",
+              "role": "sensor"
+            },
+            {
+              "id": 262,
+              "name": "Battery Protection Countdown",
+              "role": "sensor"
+            },
+            {
+              "id": 220,
+              "name": "Battery Priority Code",
+              "role": "sensor"
+            },
+            {
+              "id": 86,
+              "name": "Timberline Heater Mode Code",
+              "role": "sensor"
+            },
+            {
+              "id": 242,
+              "name": "APS Only",
+              "role": "indicator"
+            },
+            {
+              "id": 261,
+              "name": "House Battery",
+              "role": "indicator"
+            },
+            {
+              "id": 203,
+              "name": "Overcharge",
+              "role": "indicator"
+            },
+            {
+              "id": 204,
+              "name": "Equalize",
+              "role": "indicator"
+            },
+            {
+              "id": 263,
+              "name": "Fresh Sender Initializing",
+              "role": "indicator"
+            },
+            {
+              "id": 264,
+              "name": "Fresh Sender Wiring Fault",
+              "role": "indicator"
+            },
+            {
+              "id": 265,
+              "name": "Fresh Sender Error",
+              "role": "indicator"
+            },
+            {
+              "id": 266,
+              "name": "Fresh Calibration Incomplete",
+              "role": "indicator"
+            },
+            {
+              "id": 267,
+              "name": "Grey Sender Initializing",
+              "role": "indicator"
+            },
+            {
+              "id": 268,
+              "name": "Grey Sender Wiring Fault",
+              "role": "indicator"
+            },
+            {
+              "id": 269,
+              "name": "Grey Sender Error",
+              "role": "indicator"
+            },
+            {
+              "id": 270,
+              "name": "Grey Calibration Incomplete",
+              "role": "indicator"
+            },
+            {
+              "id": 271,
+              "name": "Black Sender Initializing",
+              "role": "indicator"
+            },
+            {
+              "id": 272,
+              "name": "Black Sender Wiring Fault",
+              "role": "indicator"
+            },
+            {
+              "id": 273,
+              "name": "Black Sender Error",
+              "role": "indicator"
+            },
+            {
+              "id": 274,
+              "name": "Black Calibration Incomplete",
+              "role": "indicator"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hidden": [
+    28,
+    61,
+    62,
+    70,
+    76,
+    81,
+    82,
+    83,
+    84,
+    85,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    98,
+    99,
+    105,
+    106,
+    117,
+    119,
+    120,
+    121,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    133,
+    135,
+    136,
+    137,
+    138,
+    139,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    162,
+    163,
+    164,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180,
+    182,
+    183,
+    186,
+    187,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    210,
+    213,
+    214,
+    215,
+    216,
+    226,
+    228,
+    260,
+    275,
+    276,
+    277,
+    278,
+    299,
+    300,
+    301,
+    302
+  ],
+  "optionGates": {
+    "135": [
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      92,
+      93,
+      95,
+      98,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118
+    ],
+    "136": [
+      24,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60
+    ],
+    "137": [
+      46,
+      47
+    ],
+    "138": [
+      48,
+      49
+    ],
+    "139": [
+      107,
+      108
+    ],
+    "141": [
+      109,
+      110
+    ],
+    "142": [
+      44,
+      45
+    ],
+    "144": [
+      13,
+      14,
+      162,
+      163
+    ],
+    "145": [
+      7
+    ],
+    "146": [
+      9
+    ],
+    "147": [
+      26,
+      27
+    ],
+    "148": [
+      19,
+      20
+    ],
+    "149": [
+      15,
+      16
+    ],
+    "150": [
+      11,
+      12
+    ],
+    "151": [
+      17,
+      18
+    ],
+    "152": [
+      8
+    ],
+    "153": [
+      32,
+      33
+    ],
+    "154": [
+      10
+    ],
+    "155": [
+      5,
+      6
+    ],
+    "192": [
+      280,
+      281,
+      282,
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289,
+      290,
+      291,
+      292,
+      293,
+      294,
+      295,
+      296,
+      297,
+      298
+    ],
+    "194": [
+      30,
+      31,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      111,
+      112
+    ]
+  },
+  "units": {
+    "71": {
+      "scale": 1000,
+      "unit": "\u00b0F"
+    },
+    "223": {
+      "scale": 1000,
+      "unit": "\u00b0C"
+    },
+    "207": {
+      "scale": 1000,
+      "unit": "\u00b0C",
+      "invalid": [
+        255000
+      ]
+    },
+    "229": {
+      "scale": 10000,
+      "unit": "%"
+    },
+    "230": {
+      "scale": 1,
+      "unit": "Ah"
+    },
+    "225": {
+      "scale": 1000,
+      "unit": "W"
+    },
+    "224": {
+      "scale": 100,
+      "unit": "W"
+    },
+    "134": {
+      "scale": 1000,
+      "unit": "W"
+    },
+    "247": {
+      "scale": 1000,
+      "unit": "h"
+    },
+    "209": {
+      "scale": 1000,
+      "unit": "h"
+    },
+    "168": {
+      "scale": 1,
+      "unit": "min"
+    },
+    "181": {
+      "scale": 1000,
+      "unit": "min"
+    },
+    "289": {
+      "scale": 1000,
+      "unit": ""
+    },
+    "292": {
+      "scale": 1000,
+      "unit": ""
+    },
+    "220": {
+      "scale": 1000,
+      "unit": ""
+    },
+    "86": {
+      "scale": 1000,
+      "unit": ""
+    }
+  }
+}

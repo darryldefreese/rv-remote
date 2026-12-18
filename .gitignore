@@ -1,0 +1,29 @@
+.build/
+*.xcodeproj/
+DerivedData/
+build/
+probe-*.ndjson
+
+# private per-developer config (share separately)
+Config.local.xcconfig
+LocalConfig.*
+!LocalConfig.*.example
+local.config.json
+
+# archives / packages
+*.zip
+*.ipa
+*.xcarchive/
+
+# Xcode user data
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+__pycache__/
+*.pyc

@@ -1,0 +1,12 @@
+// Copy this file to Config.local.xcconfig (same folder) and fill in your own values.
+// Config.local.xcconfig is gitignored and must never be committed.
+// Settings here override the defaults in Config.xcconfig.
+
+// Your Apple Developer Team ID (10 characters), from developer.apple.com > Membership.
+DEVELOPMENT_TEAM = YOURTEAMID
+
+// Your unique bundle identifier.
+PRODUCT_BUNDLE_IDENTIFIER = com.example.rvremote.app
+
+// Your RV's Garmin/EmpirBus controller address (host:port) on the RV network or over Tailscale.
+RV_DEFAULT_CONTROLLER_HOST = 192.168.1.100:8888
