@@ -24,6 +24,7 @@ struct HomeView: View {
                         }
                         RoverSolarCard()
                         QuickActionsCard()
+                        SeatingCard()
                     }
                     .padding()
                 }
@@ -278,5 +279,36 @@ struct InteriorLightsToggle: View {
             }
         }
         .accessibilityValue(count == 0 ? "All off" : "\(count) on")
+    }
+}
+
+/// Front-page Seating card (press-and-hold sofa & ottoman motors), reusing the exact same
+/// HoldButton controls and holdBegan/holdEnded behavior as the Seating section under More.
+struct SeatingCard: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        if let section = model.seatingSection {
+            let items = model.visibleItems(section).filter { $0.role == .hold }
+            if !items.isEmpty {
+                Card(title: section.name, symbol: section.symbol ?? "chair.lounge.fill", tint: .accentColor) {
+                    VStack(spacing: 10) {
+                        ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
+                            if index > 0 { Divider() }
+                            HStack {
+                                RowLabel(item: item)
+                                Spacer()
+                                HoldButton(item: item)
+                            }
+                        }
+                    }
+                    Text(section.footer ?? "Press and hold to move.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .padding(.top, 2)
+                }
+                .disabled(!model.isConnected)
+            }
+        }
     }
 }

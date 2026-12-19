@@ -715,6 +715,11 @@ final class AppModel {
     /// The section offering all-buttons (Blinds), for Home.
     var allButtonsSection: CatalogSection? { tabs.flatMap(\.sections).first { $0.allButtons } }
 
+    /// The Seating section (press-and-hold sofa & ottomans), for Home.
+    var seatingSection: CatalogSection? {
+        tabs.flatMap(\.sections).first { $0.name.caseInsensitiveCompare("Seating") == .orderedSame }
+    }
+
     /// The Master Blinds row (hidden if Motorized Blinds is not installed).
     func groupMaster(_ section: CatalogSection) -> CatalogItem? {
         visibleItems(section).first { $0.isMaster && $0.role == .motorToggle }
