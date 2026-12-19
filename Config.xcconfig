@@ -16,7 +16,8 @@ PRODUCT_BUNDLE_IDENTIFIER = com.example.rvremote.app
 // Written into Info.plist as RVDefaultControllerHost.
 RV_DEFAULT_CONTROLLER_HOST = 192.168.1.100:8888
 
-// Optional read-only Solar / Rover HTTP API base URL (empty = Solar card hidden).
+// Optional read-only Solar / Rover API as host:port, e.g. 192.168.1.100:8582 (empty = Solar card hidden).
+// Never write http:// in an .xcconfig: "//" starts a comment and truncates the value to "http:".
 // Written into Info.plist as RVRoverAPIURL.
 ROVER_API_URL =
 

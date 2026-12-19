@@ -215,4 +215,36 @@ final class RoverTests: XCTestCase {
         XCTAssertEqual(batt.points[0].y, 0.0, accuracy: 0.001)
         XCTAssertEqual(batt.points[2].y, 1.0, accuracy: 0.001)
     }
+
+    func testXcconfigTruncatedSchemeIsRejected() {
+        XCTAssertNil(RoverAPIURL.normalize("http:"))
+        XCTAssertNil(RoverAPIURL.normalize("https:"))
+        XCTAssertNil(RoverAPIURL.normalize("  http:  "))
+        XCTAssertNil(RoverAPIURL.normalize("http://"))
+        XCTAssertNil(RoverAPIURL.normalize("http://http:"))
+        XCTAssertNil(RoverAPIURL.normalize("http"))
+    }
+
+    func testPlainHostPortNormalization() {
+        XCTAssertEqual(RoverAPIURL.normalize("192.168.1.100:8582")?.absoluteString, "http://192.168.1.100:8582")
+        XCTAssertEqual(RoverAPIURL.normalize("solar-pi.example.ts.net:8582")?.absoluteString, "http://solar-pi.example.ts.net:8582")
+        XCTAssertEqual(RoverAPIURL.normalize("http://192.168.1.100:8582")?.absoluteString, "http://192.168.1.100:8582")
+        XCTAssertEqual(RoverAPIURL.normalize("https://solar-pi.example.ts.net")?.absoluteString, "https://solar-pi.example.ts.net")
+        // Slashes lost but scheme kept
+        XCTAssertEqual(RoverAPIURL.normalize("http:192.168.1.100:8582")?.absoluteString, "http://192.168.1.100:8582")
+        XCTAssertEqual(RoverAPIURL.normalize("localhost:8582")?.absoluteString, "http://localhost:8582")
+    }
+
+    func testResolvedSettingFallsBackFromBrokenSavedValue() {
+        // Broken saved "http:" (xcconfig truncation in an earlier build) -> build default
+        XCTAssertEqual(RoverAPIURL.resolvedSetting(saved: "http:", buildDefault: "192.168.1.100:8582"), "192.168.1.100:8582")
+        XCTAssertEqual(RoverAPIURL.resolvedSetting(saved: "", buildDefault: "192.168.1.100:8582"), "192.168.1.100:8582")
+        XCTAssertEqual(RoverAPIURL.resolvedSetting(saved: nil, buildDefault: "192.168.1.100:8582"), "192.168.1.100:8582")
+        // Valid saved value wins (e.g. Tailscale address typed in Settings)
+        XCTAssertEqual(RoverAPIURL.resolvedSetting(saved: "solar-pi.example.ts.net:8582", buildDefault: "192.168.1.100:8582"),
+                       "solar-pi.example.ts.net:8582")
+        // Both broken/empty -> unconfigured
+        XCTAssertEqual(RoverAPIURL.resolvedSetting(saved: "http:", buildDefault: "http:"), "")
+        XCTAssertEqual(RoverAPIURL.resolvedSetting(saved: nil, buildDefault: ""), "")
+    }
 }

@@ -204,8 +204,23 @@ public enum RoverDateParsing {
 /// Normalizes user-entered Rover API URLs and builds endpoint URLs.
 public enum RoverAPIURL {
     public static func normalize(_ raw: String) -> URL? {
-        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        var trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return nil }
+
+        // Xcode .xcconfig treats "//" as a comment, so "http://host:8582" in an xcconfig is
+        // silently truncated to "http:". Also accept "http:host:8582" (slashes lost).
+        let lower = trimmed.lowercased()
+        if lower == "http:" || lower == "https:" || lower == "http://" || lower == "https://" {
+            return nil
+        }
+        if !trimmed.contains("://") {
+            for scheme in ["https:", "http:"] where lower.hasPrefix(scheme) {
+                trimmed = String(trimmed.dropFirst(scheme.count))
+                while trimmed.hasPrefix("/") { trimmed.removeFirst() }
+                trimmed = scheme + "//" + trimmed
+                break
+            }
+        }
 
         let withScheme: String
         if trimmed.contains("://") {
@@ -218,7 +233,8 @@ public enum RoverAPIURL {
               let scheme = components.scheme?.lowercased(),
               scheme == "http" || scheme == "https",
               let host = components.host,
-              !host.isEmpty else {
+              !host.isEmpty,
+              isPlausibleHost(host) else {
             return nil
         }
 
@@ -237,6 +253,29 @@ public enum RoverAPIURL {
         components.query = nil
         components.fragment = nil
         return components.url
+    }
+
+    /// Rejects hosts that can never be a monitor address: bare scheme words ("http", "https",
+    /// produced by the xcconfig "//" truncation) and anything without a dot or colon that is not
+    /// "localhost" (a single-label LAN name is still allowed only if it is localhost; use an IP).
+    static func isPlausibleHost(_ host: String) -> Bool {
+        let h = host.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: "[]"))
+        if h.isEmpty || h == "http" || h == "https" { return false }
+        if h == "localhost" { return true }
+        return h.contains(".") || h.contains(":")
+    }
+
+    /// Picks the Solar / Rover API setting to use: a saved Settings value if it is a usable
+    /// address, otherwise the build default (Info.plist). A broken saved value such as the
+    /// xcconfig-truncated "http:" never shadows a good build default. Returns "" if neither works.
+    public static func resolvedSetting(saved: String?, buildDefault: String) -> String {
+        if let saved, normalize(saved) != nil {
+            return saved.trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        if normalize(buildDefault) != nil {
+            return buildDefault.trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        return ""
     }
 
     public static func latestURL(from base: URL) -> URL {

@@ -46,7 +46,8 @@ struct ControlsTabView: View {
 
     var body: some View {
         NavigationStack {
-            SectionsList(sections: tab.sections, showsClimateHeader: tab.id == "climate")
+            SectionsList(sections: tab.sections, showsClimateHeader: tab.id == "climate",
+                         showsSolarCard: tab.id == "systems")
                 .navigationTitle(tab.title)
         }
     }
@@ -57,10 +58,21 @@ struct SectionsList: View {
     @Environment(AppModel.self) private var model
     let sections: [CatalogSection]
     var showsClimateHeader = false
+    var showsSolarCard = false
 
     var body: some View {
         List {
             if showsClimateHeader { ClimateHeader() }
+            // Optional read-only Solar / Rover card (Systems tab only). Renders nothing when
+            // no Solar / Rover API URL is configured; shows a calm offline state if the Pi is down.
+            if showsSolarCard, case .unconfigured = model.roverState {
+            } else if showsSolarCard {
+                Section {
+                    RoverSolarCard()
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.clear)
+                }
+            }
             ForEach(sections) { section in
                 let items = model.visibleItems(section)
                 // e.g. Solar with only the "Charging" lamp and no readings: hide the whole card.

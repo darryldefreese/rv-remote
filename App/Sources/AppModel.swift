@@ -14,7 +14,12 @@ final class AppModel {
     var host: String = UserDefaults.standard.string(forKey: "host") ?? RVDefaults.controllerHost {
         didSet { UserDefaults.standard.set(host, forKey: "host") }
     }
-    var roverAPIURL: String = UserDefaults.standard.string(forKey: "roverAPIURL") ?? RVDefaults.roverAPIURL {
+    // A saved Settings value wins only if it is a usable address; a broken saved value (for
+    // example "http:" from an earlier build's xcconfig "//" truncation) falls back to the build default.
+    var roverAPIURL: String = RoverAPIURL.resolvedSetting(
+        saved: UserDefaults.standard.string(forKey: "roverAPIURL"),
+        buildDefault: RVDefaults.roverAPIURL
+    ) {
         didSet { UserDefaults.standard.set(roverAPIURL, forKey: "roverAPIURL") }
     }
     var temperatureUnit: TemperatureUnit =
