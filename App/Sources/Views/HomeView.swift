@@ -22,6 +22,7 @@ struct HomeView: View {
                             TanksCard().onTapGesture { selection = "systems" }
                             PowerCard().onTapGesture { selection = "systems" }
                         }
+                        RoverSolarCard()
                         QuickActionsCard()
                     }
                     .padding()

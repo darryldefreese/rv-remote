@@ -10,3 +10,7 @@ PRODUCT_BUNDLE_IDENTIFIER = com.example.rvremote.app
 
 // Your RV's Garmin/EmpirBus controller address (host:port) on the RV network or over Tailscale.
 RV_DEFAULT_CONTROLLER_HOST = 192.168.1.100:8888
+
+// Optional read-only Solar / Rover HTTP API base URL (e.g. Raspberry Pi on RV LAN or Tailscale).
+// Leave empty to hide the Solar card.
+// ROVER_API_URL = http://192.168.1.100:8582

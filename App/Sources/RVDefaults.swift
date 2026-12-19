@@ -17,4 +17,16 @@ enum RVDefaults {
         if host.isEmpty || host.hasPrefix("$(") { return placeholderHost }
         return host
     }
+
+    /// Optional read-only Solar / Rover API base URL from Info.plist (RVRoverAPIURL),
+    /// filled from ROVER_API_URL in Config.xcconfig or Config.local.xcconfig.
+    /// Empty string when not configured.
+    static var roverAPIURL: String {
+        guard let raw = Bundle.main.object(forInfoDictionaryKey: "RVRoverAPIURL") as? String else {
+            return ""
+        }
+        let url = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        if url.isEmpty || url.hasPrefix("$(") { return "" }
+        return url
+    }
 }

@@ -14,6 +14,9 @@ final class AppModel {
     var host: String = UserDefaults.standard.string(forKey: "host") ?? RVDefaults.controllerHost {
         didSet { UserDefaults.standard.set(host, forKey: "host") }
     }
+    var roverAPIURL: String = UserDefaults.standard.string(forKey: "roverAPIURL") ?? RVDefaults.roverAPIURL {
+        didSet { UserDefaults.standard.set(roverAPIURL, forKey: "roverAPIURL") }
+    }
     var temperatureUnit: TemperatureUnit =
         TemperatureUnit(rawValue: UserDefaults.standard.string(forKey: "tempUnit") ?? "") ?? .fahrenheit {
         didSet { UserDefaults.standard.set(temperatureUnit.rawValue, forKey: "tempUnit") }
@@ -34,6 +37,11 @@ final class AppModel {
     var shorePresent = false
     var configNote = ""
     var profileName: String?
+
+    // MARK: Optional Solar / Rover monitor (strictly independent of EmpirBus)
+    var roverState: RoverState = .unconfigured
+    private let roverClient = RoverClient()
+    private var roverPollTask: Task<Void, Never>?
     var bytesIn = 0
     var bytesOut = 0
     var configBytes = 0
@@ -121,6 +129,7 @@ final class AppModel {
     /// immediately, and refresh the config over HTTP in parallel (it used to run first, with a
     /// 20 s timeout, delaying the socket after every resume).
     func becameActive() {
+        startRoverPolling()
         if states.isEmpty { states = stateCache.load() }     // last-known values, instantly
         guard let baseURL else { configNote = "Invalid controller address"; return }
         let loader = ConfigLoader(baseURL: baseURL, cacheDirectory: configDir, fetcher: URLSessionFetcher(timeout: 8))
@@ -152,6 +161,7 @@ final class AppModel {
     }
 
     func enteredBackground() {
+        stopRoverPolling()
         releaseAllHolds()
         configTask?.cancel()
         stopPathMonitor()
@@ -164,8 +174,60 @@ final class AppModel {
 
     /// Pull-to-refresh: drop the socket and reconnect (fresh full status dump).
     func reconnect() async {
+        Task { await refreshRover() }
         forceReconnect()
         await lifecycle?.value
+    }
+
+    // MARK: Optional Solar / Rover polling (decoupled from EmpirBus)
+
+    /// Starts (or restarts) independent 60-second polling for the read-only Pi Rover API.
+    /// Never blocks EmpirBus or app UI; stops cleanly when the URL is blank.
+    func startRoverPolling() {
+        roverPollTask?.cancel()
+        roverPollTask = nil
+        guard let url = RoverAPIURL.normalize(roverAPIURL) else {
+            roverState = .unconfigured
+            return
+        }
+        if case .unconfigured = roverState {
+            roverState = .loading(lastKnown: nil, history: [])
+        }
+        roverPollTask = Task { [weak self] in
+            while !Task.isCancelled {
+                guard let self else { return }
+                let state = await self.roverClient.fetchSnapshot(baseURL: url)
+                if Task.isCancelled { return }
+                self.roverState = state
+                try? await Task.sleep(nanoseconds: 60_000_000_000)
+            }
+        }
+    }
+
+    func stopRoverPolling() {
+        roverPollTask?.cancel()
+        roverPollTask = nil
+    }
+
+    func refreshRover() async {
+        guard let url = RoverAPIURL.normalize(roverAPIURL) else {
+            roverState = .unconfigured
+            return
+        }
+        if case .unconfigured = roverState {
+            roverState = .loading(lastKnown: nil, history: [])
+        }
+        roverState = await roverClient.fetchSnapshot(baseURL: url)
+    }
+
+    func updateRoverAPIURL(_ raw: String) {
+        let cleaned = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        roverAPIURL = cleaned
+        Task {
+            await roverClient.resetCache()
+            roverState = .unconfigured
+            startRoverPolling()
+        }
     }
 
     /// Reconnect right now, whatever state the client is in (connecting, hung, waiting, "connected"

@@ -4,6 +4,7 @@ import EmpirBusKit
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @State private var hostDraft = ""
+    @State private var roverURLDraft = ""
 
     var body: some View {
         @Bindable var model = model
@@ -21,6 +22,26 @@ struct SettingsView: View {
                 Text("Controller")
             } footer: {
                 Text("Turn on Tailscale to reach the RV from anywhere.")
+            }
+            Section {
+                TextField("http://192.168.1.100:8582", text: $roverURLDraft)
+                    .keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
+                Button("Save Solar URL") {
+                    let trimmed = roverURLDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+                    roverURLDraft = trimmed
+                    model.updateRoverAPIURL(trimmed)
+                }
+                .disabled(roverURLDraft.trimmingCharacters(in: .whitespacesAndNewlines) == model.roverAPIURL)
+                if !model.roverAPIURL.isEmpty || !roverURLDraft.isEmpty {
+                    Button("Clear Solar URL", role: .destructive) {
+                        roverURLDraft = ""
+                        model.updateRoverAPIURL("")
+                    }
+                }
+            } header: {
+                Text("Solar / Rover API (Optional)")
+            } footer: {
+                Text("Read-only Rover Boost endpoint on your Raspberry Pi. Leave blank to hide the Solar card. Non-solar controls continue working normally if the Pi is offline.")
             }
             Section("Display") {
                 Picker("Temperature", selection: $model.temperatureUnit) {
@@ -52,6 +73,9 @@ struct SettingsView: View {
             }
         }
         .navigationTitle("Settings")
-        .onAppear { hostDraft = model.host }
+        .onAppear {
+            hostDraft = model.host
+            roverURLDraft = model.roverAPIURL
+        }
     }
 }

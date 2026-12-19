@@ -1,0 +1,339 @@
+import Foundation
+
+/// Live snapshot returned by GET /rover/latest on the read-only Pi Rover API.
+public struct RoverLatest: Codable, Equatable, Sendable {
+    public let ok: Bool
+    public let timestampET: String
+    public let timestampISO: String
+    public let ageSeconds: Int
+    public let stale: Bool
+    public let batteryV: Double
+    public let roverSocPct: Int
+    public let chargeA: Double
+    public let pvV: Double
+    public let pvA: Double
+    public let pvW: Int
+    public let stateCode: Int
+    public let stateName: String
+    public let controllerTempC: Int
+    public let batteryTempC: Int
+    public let todayMinV: Double
+    public let todayMaxV: Double
+    public let todayMaxA: Double
+    public let todayMaxW: Int
+    public let todayAh: Int
+    public let todayWh: Int
+    public let faultsHex: String
+    public let connectS: Double
+
+    enum CodingKeys: String, CodingKey {
+        case ok
+        case timestampET = "timestamp_et"
+        case timestampISO = "timestamp_iso"
+        case ageSeconds = "age_seconds"
+        case stale
+        case batteryV = "battery_v"
+        case roverSocPct = "rover_soc_pct"
+        case chargeA = "charge_a"
+        case pvV = "pv_v"
+        case pvA = "pv_a"
+        case pvW = "pv_w"
+        case stateCode = "state_code"
+        case stateName = "state_name"
+        case controllerTempC = "controller_temp_c"
+        case batteryTempC = "battery_temp_c"
+        case todayMinV = "today_min_v"
+        case todayMaxV = "today_max_v"
+        case todayMaxA = "today_max_a"
+        case todayMaxW = "today_max_w"
+        case todayAh = "today_ah"
+        case todayWh = "today_wh"
+        case faultsHex = "faults_hex"
+        case connectS = "connect_s"
+    }
+
+    public init(
+        ok: Bool = true,
+        timestampET: String,
+        timestampISO: String,
+        ageSeconds: Int,
+        stale: Bool,
+        batteryV: Double,
+        roverSocPct: Int,
+        chargeA: Double,
+        pvV: Double,
+        pvA: Double,
+        pvW: Int,
+        stateCode: Int,
+        stateName: String,
+        controllerTempC: Int,
+        batteryTempC: Int,
+        todayMinV: Double,
+        todayMaxV: Double,
+        todayMaxA: Double,
+        todayMaxW: Int,
+        todayAh: Int,
+        todayWh: Int,
+        faultsHex: String,
+        connectS: Double
+    ) {
+        self.ok = ok
+        self.timestampET = timestampET
+        self.timestampISO = timestampISO
+        self.ageSeconds = ageSeconds
+        self.stale = stale
+        self.batteryV = batteryV
+        self.roverSocPct = roverSocPct
+        self.chargeA = chargeA
+        self.pvV = pvV
+        self.pvA = pvA
+        self.pvW = pvW
+        self.stateCode = stateCode
+        self.stateName = stateName
+        self.controllerTempC = controllerTempC
+        self.batteryTempC = batteryTempC
+        self.todayMinV = todayMinV
+        self.todayMaxV = todayMaxV
+        self.todayMaxA = todayMaxA
+        self.todayMaxW = todayMaxW
+        self.todayAh = todayAh
+        self.todayWh = todayWh
+        self.faultsHex = faultsHex
+        self.connectS = connectS
+    }
+
+    public var timestampDate: Date? {
+        RoverDateParsing.parseISO8601(timestampISO)
+    }
+
+    public var controllerTempFahrenheit: Int {
+        Int((Double(controllerTempC) * 9.0 / 5.0 + 32.0).rounded())
+    }
+
+    public func isStale(now: Date = Date(), thresholdSeconds: TimeInterval = 300) -> Bool {
+        if stale { return true }
+        if let ts = timestampDate {
+            return now.timeIntervalSince(ts) > thresholdSeconds
+        }
+        return Double(ageSeconds) > thresholdSeconds
+    }
+
+    public func ageDescription(now: Date = Date()) -> String {
+        let elapsed: Int
+        if let ts = timestampDate {
+            elapsed = max(0, Int(now.timeIntervalSince(ts)))
+        } else {
+            elapsed = max(0, ageSeconds)
+        }
+        if elapsed < 10 { return "Just now" }
+        if elapsed < 60 { return "\(elapsed)s ago" }
+        let minutes = elapsed / 60
+        if minutes < 60 { return "\(minutes)m ago" }
+        let hours = minutes / 60
+        if hours < 24 { return "\(hours)h ago" }
+        let days = hours / 24
+        return "\(days)d ago"
+    }
+}
+
+/// Single point in GET /rover/history?hours=24.
+public struct RoverHistoryPoint: Codable, Equatable, Sendable, Identifiable {
+    public let t: String
+    public let pvW: Int
+    public let pvV: Double
+    public let batteryV: Double
+    public let chargeA: Double
+    public let stateCode: Int
+    public let todayWh: Int
+
+    public var id: String { t }
+
+    enum CodingKeys: String, CodingKey {
+        case t
+        case pvW = "pv_w"
+        case pvV = "pv_v"
+        case batteryV = "battery_v"
+        case chargeA = "charge_a"
+        case stateCode = "state_code"
+        case todayWh = "today_wh"
+    }
+
+    public init(
+        t: String,
+        pvW: Int,
+        pvV: Double,
+        batteryV: Double,
+        chargeA: Double,
+        stateCode: Int,
+        todayWh: Int
+    ) {
+        self.t = t
+        self.pvW = pvW
+        self.pvV = pvV
+        self.batteryV = batteryV
+        self.chargeA = chargeA
+        self.stateCode = stateCode
+        self.todayWh = todayWh
+    }
+
+    public var timestampDate: Date? {
+        RoverDateParsing.parseISO8601(t)
+    }
+}
+
+public struct RoverHistoryResponse: Codable, Equatable, Sendable {
+    public let ok: Bool
+    public let hours: Int
+    public let count: Int
+    public let points: [RoverHistoryPoint]
+}
+
+/// Thread-safe ISO8601 parser for timestamps like "2026-12-19T07:25:06-05:00".
+public enum RoverDateParsing {
+    public static func parseISO8601(_ string: String) -> Date? {
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime]
+        if let date = formatter.date(from: string) {
+            return date
+        }
+        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        return formatter.date(from: string)
+    }
+}
+
+/// Normalizes user-entered Rover API URLs and builds endpoint URLs.
+public enum RoverAPIURL {
+    public static func normalize(_ raw: String) -> URL? {
+        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return nil }
+
+        let withScheme: String
+        if trimmed.contains("://") {
+            withScheme = trimmed
+        } else {
+            withScheme = "http://\(trimmed)"
+        }
+
+        guard var components = URLComponents(string: withScheme),
+              let scheme = components.scheme?.lowercased(),
+              scheme == "http" || scheme == "https",
+              let host = components.host,
+              !host.isEmpty else {
+            return nil
+        }
+
+        // Strip known endpoint suffixes or trailing slashes so base URL stays clean.
+        var path = components.path
+        for suffix in ["/rover/latest", "/rover/history", "/rover/csv", "/health"] {
+            if path.hasSuffix(suffix) {
+                path = String(path.dropLast(suffix.count))
+                break
+            }
+        }
+        while path.hasSuffix("/") {
+            path.removeLast()
+        }
+        components.path = path
+        components.query = nil
+        components.fragment = nil
+        return components.url
+    }
+
+    public static func latestURL(from base: URL) -> URL {
+        base.appendingPathComponent("rover").appendingPathComponent("latest")
+    }
+
+    public static func historyURL(from base: URL, hours: Int = 24) -> URL {
+        let clamped = max(1, min(168, hours))
+        let baseHistory = base.appendingPathComponent("rover").appendingPathComponent("history")
+        var components = URLComponents(url: baseHistory, resolvingAgainstBaseURL: false)
+        components?.queryItems = [URLQueryItem(name: "hours", value: String(clamped))]
+        return components?.url ?? baseHistory
+    }
+}
+
+/// Metric shown in the 24-hour Rover sparkline.
+public enum RoverSparklineMetric: String, CaseIterable, Sendable, Identifiable {
+    case solarWatts
+    case batteryVoltage
+
+    public var id: String { rawValue }
+
+    public var shortLabel: String {
+        switch self {
+        case .solarWatts: return "Solar W"
+        case .batteryVoltage: return "Battery V"
+        }
+    }
+
+    public func value(for point: RoverHistoryPoint) -> Double {
+        switch self {
+        case .solarWatts: return Double(point.pvW)
+        case .batteryVoltage: return point.batteryV
+        }
+    }
+}
+
+public struct RoverSparklineNormalizedPoint: Equatable, Sendable {
+    public let x: Double  // 0.0 ... 1.0
+    public let y: Double  // 0.0 (bottom) ... 1.0 (top)
+
+    public init(x: Double, y: Double) {
+        self.x = x
+        self.y = y
+    }
+}
+
+public struct RoverSparklineSeries: Equatable, Sendable {
+    public let points: [RoverSparklineNormalizedPoint]
+    public let minValue: Double
+    public let maxValue: Double
+    public let latestValue: Double?
+
+    public init(
+        points: [RoverSparklineNormalizedPoint],
+        minValue: Double,
+        maxValue: Double,
+        latestValue: Double?
+    ) {
+        self.points = points
+        self.minValue = minValue
+        self.maxValue = maxValue
+        self.latestValue = latestValue
+    }
+
+    /// Normalizes history points into [0, 1] x [0, 1] coordinates for Canvas/Path rendering.
+    public static func build(from history: [RoverHistoryPoint], metric: RoverSparklineMetric) -> RoverSparklineSeries {
+        guard !history.isEmpty else {
+            return RoverSparklineSeries(points: [], minValue: 0, maxValue: 0, latestValue: nil)
+        }
+        let values = history.map { metric.value(for: $0) }
+        guard let rawMin = values.min(), let rawMax = values.max() else {
+            return RoverSparklineSeries(points: [], minValue: 0, maxValue: 0, latestValue: nil)
+        }
+
+        // For solar watts, anchor floor at 0 so low watts don't look artificially tall.
+        let floorMin = metric == .solarWatts ? min(0.0, rawMin) : rawMin
+        let span = rawMax - floorMin
+        let count = values.count
+
+        let normalized: [RoverSparklineNormalizedPoint] = values.enumerated().map { idx, val in
+            let x = count == 1 ? 0.5 : Double(idx) / Double(count - 1)
+            let y: Double
+            if span <= 1e-9 {
+                // Flat series: keep solar 0W on the bottom baseline, battery voltage centered.
+                y = (metric == .solarWatts && rawMax == 0) ? 0.0 : 0.5
+            } else {
+                y = (val - floorMin) / span
+            }
+            return RoverSparklineNormalizedPoint(x: x, y: min(max(y, 0.0), 1.0))
+        }
+
+        return RoverSparklineSeries(
+            points: normalized,
+            minValue: rawMin,
+            maxValue: rawMax,
+            latestValue: values.last
+        )
+    }
+}
