@@ -301,7 +301,7 @@ No exterior/outside air temperature channel exists in this config.
 
 ### Dashboard keys
 
-`interiorTemp`=94, `setpoint`=71, `setpointUp`=61, `setpointDown`=62, `callForCool`=184, `callForHeat`=185, `soc`=222, `batteryVoltage`=218, `batteryCurrent`=219, `batteryPower`=225, `timeRemaining`=227, `fresh`=21, `grey`=22, `black`=23, `waterTemp`=114, `waterPump`=25, `shoreVoltage`=251, `shoreLimit`=237, `inverting`=240, `passthrough`=241, `allInteriorOn`=1, `allInteriorOff`=2, `awningExtend`=34, `awningRetract`=35, `timberlineOff`=81, `timberlineDiesel`=82, `timberlineElectric`=83, `timberlineBoth`=84, `timberlineBurnerOn`=115, `timberlineElementOn`=116, `timberlineElectricAvailable`=90, `timberlineZone1`=87, `timberlineHotWater`=95
+`interiorTemp`=94, `setpoint`=71, `setpointUp`=61, `setpointDown`=62, `callForCool`=184, `callForHeat`=185, `soc`=222, `batteryVoltage`=218, `batteryCurrent`=219, `batteryPower`=225, `timeRemaining`=227, `fresh`=21, `grey`=22, `black`=23, `waterTemp`=114, `waterPump`=25, `shoreVoltage`=251, `shoreLimit`=237, `inverting`=240, `passthrough`=241, `allInteriorOn`=1, `allInteriorOff`=2, `awningExtend`=34, `awningRetract`=35, `timberlineOff`=81, `timberlineDiesel`=82, `timberlineElectric`=83, `timberlineBoth`=84, `timberlineBurnerOn`=115, `timberlineElementOn`=116, `timberlineElectricAvailable`=90, `timberlineZone1`=87, `timberlineHotWater`=95, `engineRPM`=104
 
 ### Hidden (Garmin screen plumbing, OEM option flags, unnamed); still subscribed
 
@@ -346,6 +346,12 @@ No exterior/outside air temperature channel exists in this config.
 
 - Charger AC Input 231/232/233 were steadily available in this capture (~123 V, ~2 A, 60.3 Hz) because shore was connected (251 ATS Line 1 Voltage ~123 V, never unavailable; 245 "Generator vs Shore Status" stayed on). Off shore, build 6 flickered ~1 s on / 1 s off; build 7 (3 s hide grace) became ~3 s on / 1 s off — inferred as a short available pulse about every 4 s, with hide firing at lastAvailableAt+3 s, not as a debounce-state reset. The app now shows 231/232/233 and AC Passthrough 241 only when shore is present (251 > 60 V, with hysteresis; same signal as the Home Power Shore row). Their own 0x80 bit is ignored for visibility. The Systems indicator formerly labelled "Generator / Shore" (245) is labelled "Shore" (this coach has no generator). Home Power Shore is always shown; "None" when under 60 V.
 - MultiPlus DC 205/206 is one net current at the battery (charging or inverter draw, one direction at a time). It excludes solar and DC loads. The coach labels both "Charger Output." The rows stay visible in both modes and are relabelled from the same 251 shore gate: "Charger Output Voltage" / "Charger Output Current" when shore is present, "Inverter Draw Voltage" / "Inverter Draw Current" when unplugged.
+
+## What the live engine-on capture settled (ARCO Zeus on Garmin NMEA 2000)
+
+- 104 Engine RPM is format 19, scaled ×1000 on the wire: raw 716250–729875 = 716–730 rpm at idle; 0 or unavailable when the engine is off. Systems ▸ Secondary Alternator shows this as integer rpm (e.g. 720 rpm) and does not use the Raspberry Pi / Rover API.
+- 105 Charge Current and 106 Charge Voltage stayed at placeholder values (1059.9 A / 2634.2 V) even while the engine was running and charging. The app keeps 105/106 hidden and never displays those placeholders.
+- House battery current 219 and voltage 218 showed live net charging while idling: +37.5 A to +44.6 A at 53.6 V, about 2.0–2.4 kW into the 51.2 V house bank. The Alternator card uses those Garmin channels for net charge / draw.
 
 ## Still unconfirmed
 

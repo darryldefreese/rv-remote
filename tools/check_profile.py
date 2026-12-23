@@ -54,7 +54,7 @@ if missing: print("Not in profile (will appear under More > Other):", missing)
 print("%d channels: %d listed, %d dashboard-only, %d hidden" % (len(by_id), len(seen), len(dash - set(seen)), len(set(prof["hidden"]) - set(seen))))
 
 FMT = {22: "temperature, milli-Kelvin → °F/°C (confirmed)", 14: "percent ×1000 (confirmed)", 6: "milliamps (confirmed)",
-       27: "millivolts (confirmed 2026-11-30)", 11: "frequency ×1000 (confirmed 2026-11-30)", 19: "RPM (raw)", 23: "milliseconds (2026-11-30)",
+       27: "millivolts (confirmed 2026-11-30)", 11: "frequency ×1000 (confirmed 2026-11-30)", 19: "RPM ×1000 (confirmed engine-on capture)", 23: "milliseconds (2026-11-30)",
        24: "seconds (2026-11-30)", 0: "unscaled integer; see Units table"}
 CT = {0: "toggle", 1: "momentary", 3: "dimmer", 5: "sensor"}
 L = ["# Channel map: %s\n" % prof["profileName"],
@@ -117,6 +117,11 @@ L += ["### Dashboard keys\n", ", ".join("`%s`=%d" % kv for kv in prof.get("dashb
       "",
       "- Charger AC Input 231/232/233 were steadily available in this capture (~123 V, ~2 A, 60.3 Hz) because shore was connected (251 ATS Line 1 Voltage ~123 V, never unavailable; 245 \"Generator vs Shore Status\" stayed on). Off shore, build 6 flickered ~1 s on / 1 s off; build 7 (3 s hide grace) became ~3 s on / 1 s off — inferred as a short available pulse about every 4 s, with hide firing at lastAvailableAt+3 s, not as a debounce-state reset. The app now shows 231/232/233 and AC Passthrough 241 only when shore is present (251 > 60 V, with hysteresis; same signal as the Home Power Shore row). Their own 0x80 bit is ignored for visibility. The Systems indicator formerly labelled \"Generator / Shore\" (245) is labelled \"Shore\" (this coach has no generator). Home Power Shore is always shown; \"None\" when under 60 V.",
       "- MultiPlus DC 205/206 is one net current at the battery (charging or inverter draw, one direction at a time). It excludes solar and DC loads. The coach labels both \"Charger Output.\" The rows stay visible in both modes and are relabelled from the same 251 shore gate: \"Charger Output Voltage\" / \"Charger Output Current\" when shore is present, \"Inverter Draw Voltage\" / \"Inverter Draw Current\" when unplugged.",
+      "",
+      "## What the live engine-on capture settled (ARCO Zeus on Garmin NMEA 2000)\n",
+      "- 104 Engine RPM is format 19, scaled ×1000 on the wire: raw 716250–729875 = 716–730 rpm at idle; 0 or unavailable when the engine is off. Systems ▸ Secondary Alternator shows this as integer rpm (e.g. 720 rpm) and does not use the Raspberry Pi / Rover API.",
+      "- 105 Charge Current and 106 Charge Voltage stayed at placeholder values (1059.9 A / 2634.2 V) even while the engine was running and charging. The app keeps 105/106 hidden and never displays those placeholders.",
+      "- House battery current 219 and voltage 218 showed live net charging while idling: +37.5 A to +44.6 A at 53.6 V, about 2.0–2.4 kW into the 51.2 V house bank. The Alternator card uses those Garmin channels for net charge / draw.",
       "",
       "## Still unconfirmed\n",
       "- Whether 115 Burner On lights up once the diesel burner actually fires (never seen; Home/Climate show it only when it reports on).",

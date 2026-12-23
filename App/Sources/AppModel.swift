@@ -478,6 +478,19 @@ final class AppModel {
         return signalsByID[id]?.family == .scalar
     }
 
+    /// Garmin-only secondary alternator snapshot (channel 104 RPM + house battery 218/219/225).
+    /// Independent of the optional Raspberry Pi / Rover API.
+    var alternator: AlternatorSnapshot {
+        let rpmID = id("engineRPM") ?? AlternatorSnapshot.engineRPMChannel
+        return AlternatorSnapshot.assemble(
+            rpm: AlternatorSnapshot.engineRPM(from: states[rpmID]),
+            houseVoltage: number(id("batteryVoltage")),
+            houseCurrent: number(id("batteryCurrent")),
+            reportedPowerW: number(id("batteryPower")),
+            shorePresent: shorePresent
+        )
+    }
+
     /// Converted numeric value: °C for temperatures, % for tank/SOC, volts, amps.
     func number(_ id: Int?) -> Double? {
         guard let id, let st = states[id] else { return nil }

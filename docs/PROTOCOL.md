@@ -36,5 +36,6 @@ in EmpirBusKit (unit-tested).
 - Subscribe list (type 96 cmd 0, all ids) → full status dump; every id reported once, then changes only. Heartbeat ack every ~4 s kept it open. ~120 KB in / 5 KB out over 3 minutes, mostly charger/inverter scalars.
 - Status flag 0x80 = "unavailable": the Garmin screen uses it to hide controls (e.g. 90 Timberline Electric off 30 A shore; 72/75 A/C fan + swing while the A/C is off; 44/45 with OEM option 142 off). Multi-state displays (fan speeds) are sets of channels where exactly one is available.
 - Value types 27 (mV) and 11 (×1000 Hz) confirmed; 23 = ms, 24 = s. Format-0 channels need per-channel scaling (profile `units`).
+- Format 19 Engine RPM (channel 104) is rpm ×1000 on the wire (engine-on capture: raw 716250–729875 ≈ 716–730 rpm). Channels 105/106 stayed at unused placeholders and are not used for the Alternator card.
 - Blinking status (MaxxAir lid 56/57, ~3 Hz) marks a moving actuator. Awning/blind movement was not captured.
 - Master Blinds 111/112 (momentary) move every blind at once; Raise/Lower All Blinds use them. Individual blind commands are one-at-a-time: starting another blind stops the previous one.
