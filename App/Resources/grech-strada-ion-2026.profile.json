@@ -38,7 +38,8 @@
     "timberlineElementOn": 116,
     "timberlineElectricAvailable": 90,
     "timberlineZone1": 87,
-    "timberlineHotWater": 95
+    "timberlineHotWater": 95,
+    "engineRPM": 104
   },
   "tabs": [
     {

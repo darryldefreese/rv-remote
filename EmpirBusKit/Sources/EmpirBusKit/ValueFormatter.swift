@@ -9,6 +9,8 @@ public enum TemperatureUnit: String, Codable, Sendable, CaseIterable { case fahr
 /// 27 milli-volts and 11 frequency x1000 confirmed; 23 = milliseconds, 24 = seconds
 /// (both agree with the hours/minutes channels). Format-0 channels are scaled per
 /// channel by the profile's `units` table (see `ProfileUnit`), else shown raw.
+/// Format 19 Engine RPM (channel 104) is rpm ×1000 on the wire (engine-on capture:
+/// raw 716250–729875 = 716–730 rpm at idle).
 public enum ValueFormatter {
     /// Below this (−100 °C) a milli-Kelvin reading is a placeholder, e.g. the Timberline
     /// water temperatures report 3732 (3.7 K) when the heater has no reading.
@@ -24,7 +26,7 @@ public enum ValueFormatter {
         case 22: return Double(raw) / 1000.0 - 273.15        // °C
         case 23: return Double(raw) / 1000.0                  // seconds (from ms)
         case 24: return Double(raw)                           // seconds
-        case 14, 6, 27, 11: return Double(raw) / 1000.0
+        case 14, 6, 27, 11, 19: return Double(raw) / 1000.0
         default: return nil
         }
     }
@@ -57,7 +59,7 @@ public enum ValueFormatter {
         case 6: return String(format: "%.1f A", Double(raw) / 1000.0)
         case 27: return String(format: "%.2f V", Double(raw) / 1000.0)
         case 11: return String(format: "%.1f Hz", Double(raw) / 1000.0)
-        case 19: return "\(raw) rpm"
+        case 19: return "\(Int((Double(raw) / 1000.0).rounded())) rpm"
         case 23: return duration(seconds: Double(raw) / 1000.0)    // ms (2026-11-30: agrees with 226 s)
         case 24: return duration(seconds: Double(raw))             // s
         default: return "\(raw)"
@@ -80,7 +82,7 @@ extension ChannelState {
 
     /// true when the value has a known scaling (not shown as a raw integer)
     public func hasKnownUnit(fallbackType: Int) -> Bool {
-        [22, 14, 6, 27, 11, 23, 24].contains(valueType ?? fallbackType)
+        [22, 14, 6, 27, 11, 19, 23, 24].contains(valueType ?? fallbackType)
     }
 }
 

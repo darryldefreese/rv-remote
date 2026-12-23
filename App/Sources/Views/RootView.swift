@@ -63,6 +63,15 @@ struct SectionsList: View {
     var body: some View {
         List {
             if showsClimateHeader { ClimateHeader() }
+            // Garmin-only Secondary Alternator card (Systems tab). Uses EmpirBus RPM and
+            // house-battery channels, so it stays up when the Pi / Rover API is offline.
+            if showsSolarCard {
+                Section {
+                    AlternatorCard()
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.clear)
+                }
+            }
             // Optional read-only Solar / Rover card (Systems tab only). Renders nothing when
             // no Solar / Rover API URL is configured; shows a calm offline state if the Pi is down.
             if showsSolarCard, case .unconfigured = model.roverState {

@@ -18,7 +18,7 @@ heartbeat every 4 s. That fits Starlink Standby Mode (up to 500 kbps) easily.
 
 | Path | What |
 |---|---|
-| `EmpirBusKit/` | Swift package with all protocol logic (frames, commands, status decoding, session/heartbeat, reconnect, config loader + cache, state cache, catalog). Unit-tested: `cd EmpirBusKit && swift test` (88 tests). |
+| `EmpirBusKit/` | Swift package with all protocol logic (frames, commands, status decoding, session/heartbeat, reconnect, config loader + cache, state cache, catalog). Unit-tested: `cd EmpirBusKit && swift test` (111 tests). |
 | `EmpirBusKit/Sources/rvctl` | Command-line client built on the same code: `swift run rvctl --host 192.168.1.100:8888` |
 | `App/` | Native SwiftUI iOS 17 / Mac Catalyst app (tabs, Home dashboard, Info.plist, entitlements, bundled Grech profile) |
 | `project.yml` | XcodeGen spec that generates `RVRemote.xcodeproj` |
@@ -136,6 +136,13 @@ add `App/RVRemote.entitlements` as the Code Signing Entitlements file, and in th
 * Turn **Tailscale on** on the iPhone or Mac (the Apple TV subnet router must advertise the RV LAN). On a Mac, Tailscale is a system VPN, so the same controller address works.
 * Tabs: **Home** (dashboard), **Lights** (by room), **Climate**, **Systems** (water, battery,
   charger/inverter, shore, solar), **More** (Awning, Blinds, Seating, Audio, Diagnostics, Settings).
+  Systems starts with a **Secondary Alternator** card fed only by Garmin EmpirBus: Engine RPM
+  (channel 104, ×1000 on the wire), plus net house-battery power and current from the BMS
+  (218/219/225). It stays up when the optional Raspberry Pi / Rover API is offline or unset.
+  Status is **Charging** when RPM > 0, shore is unplugged, and net battery current is positive;
+  **Running** when the engine is on and shore is also connected (or the bank is not net charging);
+  **Engine Off** / **Standby** when RPM is 0 or unavailable. Channels 105/106 (Charge Current /
+  Charge Voltage) stay hidden: they reported placeholder 1059.9 A / 2634.2 V even while charging.
   On Systems, the MultiPlus DC rows are labelled **Charger Output Voltage / Current** when
   shore is connected, and **Inverter Draw Voltage / Current** when it is not (same shore
   gate as the AC Input rows: ATS Line 1 Voltage, channel 251). The readings stay visible either way.

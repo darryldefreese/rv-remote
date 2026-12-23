@@ -125,6 +125,7 @@ final class ConfigTests: XCTestCase {
         // interior temperature is surfaced
         XCTAssertEqual(profile.dashboard?["interiorTemp"], 94)
         XCTAssertEqual(profile.dashboard?["shoreLimit"], 237)
+        XCTAssertEqual(profile.dashboard?["engineRPM"], 104)
         XCTAssertNil(profile.dashboard?["solarWatts"])
         XCTAssertEqual(items.first { $0.id == 87 }?.label, "Heater")
         XCTAssertEqual(signals.first { $0.signalId == 94 }?.dataItemFormatType, 22)
