@@ -86,7 +86,7 @@ struct RoverSolarCard: View {
         statusNote: String?
     ) -> some View {
         let isStale = latest.isStale()
-        let badge = stateBadge(latest: latest, isOffline: isOffline, isStale: isStale)
+        let badge = RoverSolarPresentation.badge(latest: latest, isOffline: isOffline, isStale: isStale)
         let series = RoverSparklineSeries.build(from: history, metric: metric)
 
         return VStack(alignment: .leading, spacing: 12) {
@@ -95,7 +95,7 @@ struct RoverSolarCard: View {
                 Label("Solar", systemImage: "sun.max.fill")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.orange)
-                statusPill(text: badge.label, color: badge.color)
+                statusPill(text: badge.label, color: roverBadgeColor(badge.tone))
                 Spacer()
                 Text(isOffline ? "Last seen \(latest.ageDescription())" : "Updated \(latest.ageDescription())")
                     .font(.caption)
@@ -113,8 +113,8 @@ struct RoverSolarCard: View {
             HStack(alignment: .top, spacing: 8) {
                 metricColumn(
                     title: "PV",
-                    primary: "\(latest.pvW) W",
-                    secondary: String(format: "%.1fV · %.1fA", latest.pvV, latest.pvA)
+                    primary: RoverSolarPresentation.wattsText(pvW: latest.pvW),
+                    secondary: RoverSolarPresentation.detailText(pvV: latest.pvV, pvA: latest.pvA)
                 )
                 metricColumn(
                     title: "Battery",
@@ -264,21 +264,6 @@ struct RoverSolarCard: View {
             .foregroundStyle(color)
     }
 
-    private func stateBadge(latest: RoverLatest, isOffline: Bool, isStale: Bool) -> (label: String, color: Color) {
-        if isOffline { return ("Offline", .orange) }
-        if isStale { return ("Stale", .orange) }
-        switch latest.stateCode {
-        case 2, 3, 4: // MPPT, Equalizing, Boost
-            return (latest.stateName, .green)
-        case 5, 6: // Float, Current Limiting
-            return (latest.stateName, .blue)
-        case 0:
-            return (latest.stateName, .secondary)
-        default:
-            return (latest.stateName, .orange)
-        }
-    }
-
     private func controllerTempText(_ latest: RoverLatest) -> String {
         switch model.temperatureUnit {
         case .fahrenheit:
@@ -295,6 +280,15 @@ struct RoverSolarCard: View {
         case .batteryVoltage:
             return String(format: "%.1f–%.1f V", series.minValue, series.maxValue)
         }
+    }
+}
+
+private func roverBadgeColor(_ tone: RoverSolarBadgeTone) -> Color {
+    switch tone {
+    case .green: return .green
+    case .blue: return .blue
+    case .orange: return .orange
+    case .secondary: return .secondary
     }
 }
 
