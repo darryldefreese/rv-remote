@@ -385,6 +385,74 @@ public struct RoverSparklineSeries: Equatable, Sendable {
     }
 }
 
+/// Shared Solar card / Home Power solar wording and mode-pill tones.
+public enum RoverSolarBadgeTone: Equatable, Sendable {
+    case green
+    case blue
+    case orange
+    case secondary
+}
+
+public struct RoverSolarBadge: Equatable, Sendable {
+    public var label: String
+    public var tone: RoverSolarBadgeTone
+
+    public init(label: String, tone: RoverSolarBadgeTone) {
+        self.label = label
+        self.tone = tone
+    }
+}
+
+/// Compact Home Power solar readout. Nil means hide the section.
+public struct RoverHomeSolarReading: Equatable, Sendable {
+    public var wattsText: String
+    public var detailText: String
+    public var badge: RoverSolarBadge
+
+    public init(wattsText: String, detailText: String, badge: RoverSolarBadge) {
+        self.wattsText = wattsText
+        self.detailText = detailText
+        self.badge = badge
+    }
+}
+
+public enum RoverSolarPresentation {
+    public static func wattsText(pvW: Int) -> String { "\(pvW) W" }
+
+    public static func detailText(pvV: Double, pvA: Double) -> String {
+        String(format: "%.1fV · %.1fA", pvV, pvA)
+    }
+
+    /// Same labels and tones as the Systems Solar card.
+    public static func badge(latest: RoverLatest, isOffline: Bool, isStale: Bool) -> RoverSolarBadge {
+        if isOffline { return RoverSolarBadge(label: "Offline", tone: .orange) }
+        if isStale { return RoverSolarBadge(label: "Stale", tone: .orange) }
+        switch latest.stateCode {
+        case 2, 3, 4:
+            return RoverSolarBadge(label: latest.stateName, tone: .green)
+        case 5, 6:
+            return RoverSolarBadge(label: latest.stateName, tone: .blue)
+        case 0:
+            return RoverSolarBadge(label: latest.stateName, tone: .secondary)
+        default:
+            return RoverSolarBadge(label: latest.stateName, tone: .orange)
+        }
+    }
+
+    /// Home Power solar block. Hidden when the Pi has never returned a reading, so
+    /// EmpirBus controls stay independent of the optional solar monitor.
+    public static func homeReading(from state: RoverState, now: Date = Date()) -> RoverHomeSolarReading? {
+        guard let latest = state.latest else { return nil }
+        let offline: Bool
+        if case .offline = state { offline = true } else { offline = false }
+        return RoverHomeSolarReading(
+            wattsText: wattsText(pvW: latest.pvW),
+            detailText: detailText(pvV: latest.pvV, pvA: latest.pvA),
+            badge: badge(latest: latest, isOffline: offline, isStale: latest.isStale(now: now))
+        )
+    }
+}
+
 /// Builds and interprets the graceful Pi shutdown request (POST /system/shutdown).
 public enum PiShutdownRequest {
     public struct Built: Equatable, Sendable {

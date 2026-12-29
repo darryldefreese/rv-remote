@@ -212,8 +212,56 @@ struct PowerCard: View {
             } else if model.shorePresent, model.isOn(model.id("passthrough")) {
                 Label("AC passthrough", systemImage: "arrow.right").font(.caption).foregroundStyle(.secondary)
             }
+            // Optional Pi solar readout. Hidden when there is no Rover reading so a down
+            // Pi never blanks Shore or the rest of Home.
+            if let solar = RoverSolarPresentation.homeReading(from: model.roverState) {
+                HomeSolarSection(reading: solar)
+            }
         }
         .font(.subheadline)
+    }
+}
+
+/// Compact Home Power solar block: sun + Solar + mode pill, then PV watts and V/A.
+struct HomeSolarSection: View {
+    let reading: RoverHomeSolarReading
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            HStack(spacing: 6) {
+                Label("Solar", systemImage: "sun.max.fill")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.orange)
+                Text(reading.badge.label)
+                    .font(.caption2.weight(.semibold))
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 3)
+                    .background(badgeColor.opacity(0.16), in: Capsule())
+                    .foregroundStyle(badgeColor)
+            }
+            Text("PV")
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .padding(.top, 4)
+            Text(reading.wattsText)
+                .font(.title2.weight(.bold))
+                .monospacedDigit()
+            Text(reading.detailText)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .monospacedDigit()
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Solar \(reading.badge.label), PV \(reading.wattsText), \(reading.detailText)")
+    }
+
+    private var badgeColor: Color {
+        switch reading.badge.tone {
+        case .green: return .green
+        case .blue: return .blue
+        case .orange: return .orange
+        case .secondary: return .secondary
+        }
     }
 }
 

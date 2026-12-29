@@ -36,6 +36,8 @@ final class RoverTests: XCTestCase {
         XCTAssertEqual(latest.pvW, 0)
         XCTAssertEqual(latest.stateCode, 2)
         XCTAssertEqual(latest.stateName, "MPPT")
+        XCTAssertEqual(RoverSolarPresentation.wattsText(pvW: 10), "10 W")
+        XCTAssertEqual(RoverSolarPresentation.detailText(pvV: 21.7, pvA: 0.5), "21.7V · 0.5A")
         XCTAssertEqual(latest.controllerTempC, 11)
         XCTAssertEqual(latest.controllerTempFahrenheit, 52)
         XCTAssertEqual(latest.faultsHex, "00000000")
@@ -311,6 +313,56 @@ extension RoverTests {
         XCTAssertEqual(t.calls.count, 1)
         XCTAssertEqual(t.calls.first?.url.path, "/system/shutdown")
         XCTAssertEqual(t.calls.first.map { String(decoding: $0.body, as: UTF8.self) }, #"{"confirm":"shutdown"}"#)
+    }
+
+    func testHomeSolarReadingHidesWhenPiHasNoData() throws {
+        XCTAssertNil(RoverSolarPresentation.homeReading(from: .unconfigured))
+        XCTAssertNil(RoverSolarPresentation.homeReading(from: .loading(lastKnown: nil, history: [])))
+        XCTAssertNil(RoverSolarPresentation.homeReading(from: .offline(lastKnown: nil, history: [], message: "Pi logger not reachable")))
+    }
+
+    func testHomeSolarReadingUsesLatestPVAndMPPTBadge() throws {
+        let latest = try JSONDecoder().decode(RoverLatest.self, from: Data(sampleLatestJSON.utf8))
+        var live = latest
+        live = RoverLatest(
+            timestampET: latest.timestampET,
+            timestampISO: latest.timestampISO,
+            ageSeconds: 5,
+            stale: false,
+            batteryV: latest.batteryV,
+            roverSocPct: latest.roverSocPct,
+            chargeA: latest.chargeA,
+            pvV: 21.7,
+            pvA: 0.5,
+            pvW: 10,
+            stateCode: 2,
+            stateName: "MPPT",
+            controllerTempC: latest.controllerTempC,
+            batteryTempC: latest.batteryTempC,
+            todayMinV: latest.todayMinV,
+            todayMaxV: latest.todayMaxV,
+            todayMaxA: latest.todayMaxA,
+            todayMaxW: latest.todayMaxW,
+            todayAh: latest.todayAh,
+            todayWh: latest.todayWh,
+            faultsHex: latest.faultsHex,
+            connectS: latest.connectS
+        )
+        let now = live.timestampDate ?? Date()
+        let reading = try XCTUnwrap(RoverSolarPresentation.homeReading(
+            from: .loaded(latest: live, history: [], fetchedAt: now),
+            now: now
+        ))
+        XCTAssertEqual(reading.wattsText, "10 W")
+        XCTAssertEqual(reading.detailText, "21.7V · 0.5A")
+        XCTAssertEqual(reading.badge, RoverSolarBadge(label: "MPPT", tone: .green))
+
+        let lastKnown = try XCTUnwrap(RoverSolarPresentation.homeReading(
+            from: .offline(lastKnown: live, history: [], message: "Pi logger not reachable"),
+            now: now
+        ))
+        XCTAssertEqual(lastKnown.badge, RoverSolarBadge(label: "Offline", tone: .orange))
+        XCTAssertEqual(lastKnown.wattsText, "10 W")
     }
 
     func testRequestShutdownOfflineAndOldPi() async throws {
