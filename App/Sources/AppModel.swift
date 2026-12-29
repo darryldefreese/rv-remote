@@ -817,7 +817,9 @@ final class AppModel {
         Task { await send(fam == .toggle ? Commands.toggle(item.id, on: false) : Commands.momentary(item.id, pressed: false)) }
     }
 
-    func isHeld(_ item: CatalogItem) -> Bool { heldItems[item.id] != nil }
+    func isHeld(_ item: CatalogItem) -> Bool { isHeld(id: item.id) }
+
+    func isHeld(id: Int) -> Bool { heldItems[id] != nil }
 
     func releaseAllHolds(sendRelease: Bool = true) {
         for item in heldItems.values {

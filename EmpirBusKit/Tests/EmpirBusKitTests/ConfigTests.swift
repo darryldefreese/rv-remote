@@ -112,7 +112,12 @@ final class ConfigTests: XCTestCase {
         XCTAssertEqual(profile.dashboard?["allInteriorOff"], 2)
         let interior = tabs[0].sections.filter(\.interior).flatMap(\.items).map(\.id).sorted()
         XCTAssertEqual(interior, [5, 7, 8, 9, 11, 13, 17, 26])   // + pair buttons 6/12/14/18/27
-        // seating stays press-and-hold
+        // seating stays press-and-hold, one row per motor with paired directions
+        let seating = tabs[3].sections.first { $0.name == "Seating" }!
+        XCTAssertEqual(seating.items.map(\.label), ["Sofa", "Driver Ottoman", "Passenger Ottoman"])
+        XCTAssertEqual(seating.items.map(\.role), [.hold, .hold, .hold])
+        XCTAssertEqual(seating.items.map(\.pairedButton), [108, 47, 49])
+        XCTAssertEqual(seating.items.map(\.labels), [["Up", "Down"], ["Out", "In"], ["Out", "In"]])
         XCTAssertEqual(items.first { $0.id == 107 }?.role, .hold)
         // fan speeds are cycle rows; Timberline electric modes need channel 90
         XCTAssertEqual(items.first { $0.id == 50 }?.options?.map(\.id), [54, 51, 52, 53])

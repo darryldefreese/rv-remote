@@ -175,16 +175,29 @@ struct PowerCard: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
+        let shoreID = model.id("shoreVoltage")
+        let shoreState = shoreID.flatMap { model.states[$0] }
+        let voltage = model.number(shoreID)
+        let status = ShorePowerDisplay.status(convertedVoltage: voltage,
+                                              raw: shoreState?.rawValue,
+                                              valueType: shoreState?.valueType)
         Card(title: "Power", symbol: "bolt.fill", tint: .yellow) {
             // Label on its own line, the full value on one line underneath (never wraps next to the label).
             VStack(alignment: .leading, spacing: 2) {
-                Label("Shore", systemImage: "powerplug.fill")
-                Text(ShorePowerDisplay.line(voltage: model.number(model.id("shoreVoltage")),
-                                            limitAmps: model.number(model.id("shoreLimit"))))
+                Label("Shore", systemImage: status == .disconnected ? "battery.100percent" : "powerplug.fill")
+                Text(ShorePowerDisplay.line(voltage: voltage,
+                                            limitAmps: model.number(model.id("shoreLimit")),
+                                            raw: shoreState?.rawValue,
+                                            valueType: shoreState?.valueType))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
+                if status == .disconnected {
+                    Label("On battery", systemImage: "battery.100percent")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
             }
             if model.isOn(model.id("inverting")) {
                 Label("Inverter on", systemImage: "arrow.triangle.2.circlepath").font(.caption).foregroundStyle(.secondary)
@@ -281,8 +294,8 @@ struct InteriorLightsToggle: View {
     }
 }
 
-/// Front-page Seating card (press-and-hold sofa & ottoman motors), reusing the exact same
-/// HoldButton controls and holdBegan/holdEnded behavior as the Seating section under More.
+/// Front-page Seating card (press-and-hold sofa & ottoman motors), reusing the same
+/// paired row layout and holdBegan/holdEnded behavior as the Seating section under More.
 struct SeatingCard: View {
     @Environment(AppModel.self) private var model
 
@@ -294,10 +307,14 @@ struct SeatingCard: View {
                     VStack(spacing: 10) {
                         ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
                             if index > 0 { Divider() }
-                            HStack {
-                                RowLabel(item: item)
-                                Spacer()
-                                HoldButton(item: item)
+                            if item.pairedButton != nil {
+                                HoldPairRow(item: item)
+                            } else {
+                                HStack {
+                                    RowLabel(item: item)
+                                    Spacer()
+                                    HoldButton(item: item)
+                                }
                             }
                         }
                     }

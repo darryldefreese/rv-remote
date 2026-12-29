@@ -30,10 +30,14 @@ struct ChannelRow: View {
             }
             .accessibilityAddTraits(model.isActive(item) ? .isSelected : [])
         case .hold:
-            HStack {
-                RowLabel(item: item)
-                Spacer()
-                HoldButton(item: item)
+            if item.pairedButton != nil {
+                HoldPairRow(item: item)
+            } else {
+                HStack {
+                    RowLabel(item: item)
+                    Spacer()
+                    HoldButton(item: item)
+                }
             }
         case .motorToggle:
             MotorToggleRow(item: item)
@@ -172,26 +176,93 @@ struct DimmerRow: View {
     }
 }
 
+/// One row per seating motor, same layout as a blind: name, then [Up]/[Out] and [Down]/[In]
+/// side by side. Press-and-hold still starts the move; release stops it.
+struct HoldPairRow: View {
+    @Environment(AppModel.self) private var model
+    let item: CatalogItem
+
+    var body: some View {
+        let moving = model.isHeld(item) || (item.pairedButton.map { model.isHeld(id: $0) } ?? false)
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Label(model.displayLabel(item), systemImage: item.symbol ?? "chair.lounge.fill")
+                Spacer()
+                if moving {
+                    ProgressView().controlSize(.small)
+                    Text("Moving…").font(.footnote.weight(.semibold)).foregroundStyle(Color.orange)
+                }
+            }
+            HStack(spacing: 8) {
+                HoldButton(item: item, channel: item.id, title: directionLabel(0), symbol: directionSymbol(0), paired: true)
+                if let pair = item.pairedButton {
+                    HoldButton(item: item, channel: pair, title: directionLabel(1), symbol: directionSymbol(1), paired: true)
+                }
+            }
+            .controlSize(.regular)
+            .labelStyle(.titleAndIcon)
+        }
+        .padding(.vertical, 4)
+    }
+
+    private func directionLabel(_ index: Int) -> String {
+        let labels = item.labels ?? ["Up", "Down"]
+        return index < labels.count ? labels[index] : "Direction \(index + 1)"
+    }
+
+    private func directionSymbol(_ index: Int) -> String {
+        let label = directionLabel(index).lowercased()
+        switch label {
+        case "up": return "chevron.up"
+        case "down": return "chevron.down"
+        case "out": return "chevron.right"
+        case "in": return "chevron.left"
+        default: return index == 0 ? "chevron.up" : "chevron.down"
+        }
+    }
+}
+
 /// Press-and-hold for seating: press on touch-down, release on touch-up.
 struct HoldButton: View {
     @Environment(AppModel.self) private var model
     let item: CatalogItem
+    var channel: Int? = nil
+    var title: String = "Hold"
+    var symbol: String? = nil
+    var paired = false
     @GestureState private var pressing = false
 
+    private var target: CatalogItem {
+        var copy = item
+        copy.id = channel ?? item.id
+        return copy
+    }
+
     var body: some View {
-        let held = model.isHeld(item)
-        Text(held ? "Moving" : "Hold")
-            .font(.callout.weight(.semibold))
-            .padding(.horizontal, 16).padding(.vertical, 8)
-            .background(held ? Color.orange : Color.accentColor.opacity(0.15), in: Capsule())
-            .foregroundStyle(held ? Color.white : Color.accentColor)
-            .gesture(DragGesture(minimumDistance: 0).updating($pressing) { _, state, _ in state = true })
-            .onChange(of: pressing) { _, isPressing in
-                guard model.isConnected else { return }
-                if isPressing { model.holdBegan(item) } else { model.holdEnded(item) }
+        let held = model.isHeld(target)
+        Group {
+            if paired {
+                Label(held ? "Moving" : title, systemImage: held ? "circle.fill" : (symbol ?? "hand.tap"))
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 6)
+                    .background(held ? Color.orange : Color.accentColor.opacity(0.15), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                    .foregroundStyle(held ? Color.white : Color.accentColor)
+            } else {
+                Text(held ? "Moving" : "Hold")
+                    .font(.callout.weight(.semibold))
+                    .padding(.horizontal, 16).padding(.vertical, 8)
+                    .background(held ? Color.orange : Color.accentColor.opacity(0.15), in: Capsule())
+                    .foregroundStyle(held ? Color.white : Color.accentColor)
             }
-            .sensoryFeedback(.impact(weight: .medium), trigger: held)
-            .onDisappear { model.holdEnded(item) }
-            .accessibilityLabel("Hold to \(model.displayLabel(item))")
+        }
+        .gesture(DragGesture(minimumDistance: 0).updating($pressing) { _, state, _ in state = true })
+        .onChange(of: pressing) { _, isPressing in
+            guard model.isConnected else { return }
+            if isPressing { model.holdBegan(target) } else { model.holdEnded(target) }
+        }
+        .sensoryFeedback(.impact(weight: .medium), trigger: held)
+        .onDisappear { model.holdEnded(target) }
+        .accessibilityLabel(paired ? "Hold to \(title) \(model.displayLabel(item))" : "Hold to \(model.displayLabel(item))")
+        .accessibilityHint("Press and hold to move; release to stop")
     }
 }
