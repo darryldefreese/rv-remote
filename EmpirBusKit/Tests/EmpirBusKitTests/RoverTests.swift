@@ -248,3 +248,78 @@ final class RoverTests: XCTestCase {
         XCTAssertEqual(RoverAPIURL.resolvedSetting(saved: nil, buildDefault: ""), "")
     }
 }
+
+// MARK: Graceful Pi shutdown
+
+private final class MockShutdownTransport: RoverTransport, @unchecked Sendable {
+    struct Call: Sendable { let url: URL; let body: Data }
+    private let lock = NSLock()
+    private var _calls: [Call] = []
+    var calls: [Call] { lock.lock(); defer { lock.unlock() }; return _calls }
+    let status: Int
+    let reply: String
+    let fail: Bool
+
+    init(status: Int = 202, reply: String = #"{"ok":true,"status":"shutting_down"}"#, fail: Bool = false) {
+        self.status = status
+        self.reply = reply
+        self.fail = fail
+    }
+
+    func get(url: URL) async throws -> (Data, Int) { (Data(), 404) }
+
+    func post(url: URL, jsonBody: Data) async throws -> (Data, Int) {
+        lock.lock(); _calls.append(Call(url: url, body: jsonBody)); lock.unlock()
+        if fail { throw URLError(.cannotConnectToHost) }
+        return (Data(reply.utf8), status)
+    }
+}
+
+extension RoverTests {
+    func testShutdownRequestBuilding() throws {
+        let base = try XCTUnwrap(RoverAPIURL.normalize("192.168.1.100:8582"))
+        let req = PiShutdownRequest.build(baseURL: base)
+        XCTAssertEqual(req.url.absoluteString, "http://192.168.1.100:8582/system/shutdown")
+        XCTAssertEqual(req.method, "POST")
+        XCTAssertEqual(req.contentType, "application/json")
+        let json = try XCTUnwrap(JSONSerialization.jsonObject(with: req.body) as? [String: String])
+        XCTAssertEqual(json, ["confirm": "shutdown"])
+
+        let ts = try XCTUnwrap(RoverAPIURL.normalize("solar-pi.example.ts.net:8582"))
+        XCTAssertEqual(PiShutdownRequest.build(baseURL: ts).url.absoluteString,
+                       "http://solar-pi.example.ts.net:8582/system/shutdown")
+        let withPath = try XCTUnwrap(RoverAPIURL.normalize("http://192.168.1.100:8582/rover/latest"))
+        XCTAssertEqual(PiShutdownRequest.build(baseURL: withPath).url.absoluteString,
+                       "http://192.168.1.100:8582/system/shutdown")
+    }
+
+    func testShutdownReplyInterpretation() {
+        XCTAssertEqual(PiShutdownRequest.interpret(status: 202, data: Data(#"{"ok":true,"status":"shutting_down"}"#.utf8)), .accepted)
+        XCTAssertEqual(PiShutdownRequest.interpret(status: 202, data: Data(#"{"ok":true,"already_pending":true}"#.utf8)), .accepted)
+        XCTAssertEqual(PiShutdownRequest.interpret(status: 405, data: Data()), .failed("Pi logger needs the shutdown update"))
+        XCTAssertEqual(PiShutdownRequest.interpret(status: 404, data: Data()), .failed("Pi logger needs the shutdown update"))
+        XCTAssertEqual(PiShutdownRequest.interpret(status: 503, data: Data()), .failed("Pi isn't set up to shut down yet"))
+        XCTAssertEqual(PiShutdownRequest.interpret(status: 400, data: Data()), .failed("Pi declined shutdown (HTTP 400)"))
+    }
+
+    func testRequestShutdownPostsConfirm() async throws {
+        let base = try XCTUnwrap(RoverAPIURL.normalize("192.168.1.100:8582"))
+        let t = MockShutdownTransport()
+        let client = RoverClient(transport: t)
+        let result = await client.requestShutdown(baseURL: base)
+        XCTAssertEqual(result, .accepted)
+        XCTAssertEqual(t.calls.count, 1)
+        XCTAssertEqual(t.calls.first?.url.path, "/system/shutdown")
+        XCTAssertEqual(t.calls.first.map { String(decoding: $0.body, as: UTF8.self) }, #"{"confirm":"shutdown"}"#)
+    }
+
+    func testRequestShutdownOfflineAndOldPi() async throws {
+        let base = try XCTUnwrap(RoverAPIURL.normalize("192.168.1.100:8582"))
+        let offline = await RoverClient(transport: MockShutdownTransport(fail: true)).requestShutdown(baseURL: base)
+        XCTAssertEqual(offline, .failed("Pi logger not reachable"))
+        // Older API answers POST with 405 method not allowed.
+        let old = await RoverClient(transport: MockShutdownTransport(status: 405, reply: #"{"ok":false,"error":"method not allowed"}"#))
+            .requestShutdown(baseURL: base)
+        XCTAssertEqual(old, .failed("Pi logger needs the shutdown update"))
+    }
+}

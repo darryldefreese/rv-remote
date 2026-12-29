@@ -278,6 +278,14 @@ public enum RoverAPIURL {
         return ""
     }
 
+    public static func shutdownURL(from base: URL) -> URL {
+        base.appendingPathComponent("system").appendingPathComponent("shutdown")
+    }
+
+    public static func systemStatusURL(from base: URL) -> URL {
+        base.appendingPathComponent("system").appendingPathComponent("status")
+    }
+
     public static func latestURL(from base: URL) -> URL {
         base.appendingPathComponent("rover").appendingPathComponent("latest")
     }
@@ -374,5 +382,50 @@ public struct RoverSparklineSeries: Equatable, Sendable {
             maxValue: rawMax,
             latestValue: values.last
         )
+    }
+}
+
+/// Builds and interprets the graceful Pi shutdown request (POST /system/shutdown).
+public enum PiShutdownRequest {
+    public struct Built: Equatable, Sendable {
+        public let url: URL
+        public let method: String
+        public let contentType: String
+        public let body: Data
+    }
+
+    /// JSON body the Pi requires before it will shut down.
+    public static let bodyJSON = #"{"confirm":"shutdown"}"#
+
+    public static func build(baseURL: URL) -> Built {
+        Built(
+            url: RoverAPIURL.shutdownURL(from: baseURL),
+            method: "POST",
+            contentType: "application/json",
+            body: Data(bodyJSON.utf8)
+        )
+    }
+
+    private struct Reply: Decodable {
+        let ok: Bool?
+        let status: String?
+        let error: String?
+    }
+
+    public static func interpret(status: Int, data: Data) -> PiShutdownResult {
+        let reply = try? JSONDecoder().decode(Reply.self, from: data)
+        if status == 202, reply?.ok ?? true {
+            return .accepted
+        }
+        switch status {
+        case 404, 405, 501:
+            return .failed("Pi logger needs the shutdown update")
+        case 503:
+            return .failed("Pi isn't set up to shut down yet")
+        case 0:
+            return .failed("Pi logger not reachable")
+        default:
+            return .failed("Pi declined shutdown (HTTP \(status))")
+        }
     }
 }

@@ -6,6 +6,7 @@ import EmpirBusKit
 struct RoverSolarCard: View {
     @Environment(AppModel.self) private var model
     @State private var metric: RoverSparklineMetric = .solarWatts
+    @State private var confirmingPiShutdown = false
 
     var body: some View {
         switch model.roverState {
@@ -68,6 +69,7 @@ struct RoverSolarCard: View {
             Text(message)
                 .font(.footnote)
                 .foregroundStyle(.secondary)
+            piShutdownControl(enabled: false)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
@@ -168,6 +170,8 @@ struct RoverSolarCard: View {
                         .frame(maxWidth: .infinity, minHeight: 36, alignment: .leading)
                 }
             }
+
+            piShutdownControl(enabled: !isOffline)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
@@ -175,6 +179,60 @@ struct RoverSolarCard: View {
             Color(.secondarySystemGroupedBackground),
             in: RoundedRectangle(cornerRadius: 18, style: .continuous)
         )
+    }
+
+    /// "Shut down Pi": asks the Pi logger to power off cleanly before the RV is turned off.
+    /// Disabled while the Pi is offline, while sending, and after the Pi accepted.
+    @ViewBuilder
+    private func piShutdownControl(enabled: Bool) -> some View {
+        let state = model.piShutdownState
+        let busy = state == .sending || state == .shuttingDown
+        VStack(alignment: .leading, spacing: 6) {
+            Divider()
+            HStack(spacing: 10) {
+                Button(role: .destructive) {
+                    confirmingPiShutdown = true
+                } label: {
+                    Label(state == .sending ? "Sending…" : "Shut down Pi", systemImage: "power")
+                        .font(.footnote.weight(.semibold))
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.small)
+                .disabled(!enabled || busy)
+                .accessibilityHint("Asks the Pi logger to shut down cleanly before the RV is turned off")
+                Spacer()
+                piShutdownStatus(state: state, enabled: enabled)
+            }
+        }
+        .alert("Shut down the Pi logger?", isPresented: $confirmingPiShutdown) {
+            Button("Cancel", role: .cancel) {}
+            Button("Shut Down", role: .destructive) {
+                Task { await model.shutDownPi() }
+            }
+        } message: {
+            Text("Do this right before turning the RV off. It will start again the next time power comes on.")
+        }
+    }
+
+    @ViewBuilder
+    private func piShutdownStatus(state: PiShutdownState, enabled: Bool) -> some View {
+        switch state {
+        case .shuttingDown:
+            Label("Pi shutting down", systemImage: "checkmark.circle.fill")
+                .font(.caption)
+                .foregroundStyle(.green)
+        case .failed(let message):
+            Text(message)
+                .font(.caption)
+                .foregroundStyle(.orange)
+                .multilineTextAlignment(.trailing)
+        case .idle, .sending:
+            if !enabled {
+                Text("Pi offline")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
     }
 
     private func metricColumn(title: String, primary: String, secondary: String) -> some View {
