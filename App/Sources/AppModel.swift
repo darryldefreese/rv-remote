@@ -418,9 +418,20 @@ final class AppModel {
     }
 
     private func updateShorePresent() {
-        let v = number(id("shoreVoltage"))
-        let next = ShorePresence.isPresent(voltage: v, previously: shorePresent)
+        let shoreID = id("shoreVoltage") ?? ShorePowerDisplay.atsVoltageChannel
+        let atsUnavailable = states[shoreID]?.unavailable == true
+        let v = atsUnavailable ? nil : number(shoreID)
+        let next = ShorePresence.isPresent(voltage: v, previously: shorePresent,
+                                           atsUnavailable: atsUnavailable,
+                                           acInputVoltage: number(ShorePowerDisplay.acInputVoltageChannel),
+                                           shoreFlagOn: shoreFlagOn)
         if next != shorePresent { shorePresent = next }
+    }
+
+    /// Shore indicator 245: true/false when the channel is available, otherwise unknown.
+    var shoreFlagOn: Bool? {
+        guard let st = states[ShorePowerDisplay.shoreFlagChannel], !st.unavailable else { return nil }
+        return st.on
     }
 
     // MARK: queries

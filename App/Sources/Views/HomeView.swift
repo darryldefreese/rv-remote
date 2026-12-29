@@ -177,10 +177,15 @@ struct PowerCard: View {
     var body: some View {
         let shoreID = model.id("shoreVoltage")
         let shoreState = shoreID.flatMap { model.states[$0] }
-        let voltage = model.number(shoreID)
+        let atsUnavailable = shoreState?.unavailable == true
+        let voltage = atsUnavailable ? nil : model.number(shoreID)
+        let acInput = model.number(ShorePowerDisplay.acInputVoltageChannel)
         let status = ShorePowerDisplay.status(convertedVoltage: voltage,
                                               raw: shoreState?.rawValue,
-                                              valueType: shoreState?.valueType)
+                                              valueType: shoreState?.valueType,
+                                              atsUnavailable: atsUnavailable,
+                                              acInputVoltage: acInput,
+                                              shoreFlagOn: model.shoreFlagOn)
         Card(title: "Power", symbol: "bolt.fill", tint: .yellow) {
             // Label on its own line, the full value on one line underneath (never wraps next to the label).
             VStack(alignment: .leading, spacing: 2) {
@@ -188,7 +193,10 @@ struct PowerCard: View {
                 Text(ShorePowerDisplay.line(voltage: voltage,
                                             limitAmps: model.number(model.id("shoreLimit")),
                                             raw: shoreState?.rawValue,
-                                            valueType: shoreState?.valueType))
+                                            valueType: shoreState?.valueType,
+                                            atsUnavailable: atsUnavailable,
+                                            acInputVoltage: acInput,
+                                            shoreFlagOn: model.shoreFlagOn))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)

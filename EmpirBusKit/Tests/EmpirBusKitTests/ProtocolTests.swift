@@ -124,12 +124,30 @@ final class ConvertedValueTests: XCTestCase {
         XCTAssertEqual(ShorePowerDisplay.status(convertedVoltage: 123), .connected)
         XCTAssertEqual(ShorePowerDisplay.status(convertedVoltage: 0), .disconnected)
         XCTAssertEqual(ShorePowerDisplay.status(convertedVoltage: nil), .unknown)
-        // Unavailable 251 with a stored 0 V raw is off-shore, not unknown.
-        XCTAssertEqual(ShorePowerDisplay.status(convertedVoltage: nil, raw: 0, valueType: 27), .disconnected)
-        XCTAssertEqual(ShorePowerDisplay.line(voltage: nil, limitAmps: 15, raw: 0, valueType: 27), "Off")
-        // Unavailable 251 with a stored on-shore voltage stays unknown rather than claiming Off.
-        XCTAssertEqual(ShorePowerDisplay.status(convertedVoltage: nil, raw: 123_000, valueType: 27), .unknown)
-        XCTAssertEqual(ShorePowerDisplay.line(voltage: nil, limitAmps: nil, raw: 123_000, valueType: 27), "—")
+        XCTAssertEqual(ShorePowerDisplay.atsVoltageChannel, 251)
+        XCTAssertEqual(ShorePowerDisplay.acInputVoltageChannel, 231)
+        XCTAssertEqual(ShorePowerDisplay.shoreFlagChannel, 245)
+    }
+
+    /// Off shore the Garmin marks 251 unavailable, so the Home Shore row uses AC Input 231
+    /// and Shore flag 245, matching the Pi logger fallback order.
+    func testShoreFallbackWhenATSVoltageUnavailable() {
+        XCTAssertEqual(ShorePowerDisplay.status(convertedVoltage: nil, atsUnavailable: true, shoreFlagOn: false), .disconnected)
+        XCTAssertEqual(ShorePowerDisplay.line(voltage: nil, limitAmps: nil, atsUnavailable: true, shoreFlagOn: false), "Off")
+
+        XCTAssertEqual(ShorePowerDisplay.status(convertedVoltage: nil, atsUnavailable: true, acInputVoltage: 0), .disconnected)
+        XCTAssertEqual(ShorePowerDisplay.line(voltage: nil, limitAmps: 15, atsUnavailable: true, acInputVoltage: 0), "Off")
+
+        XCTAssertEqual(ShorePowerDisplay.status(convertedVoltage: nil, atsUnavailable: true, acInputVoltage: 123, shoreFlagOn: true), .connected)
+        XCTAssertEqual(ShorePowerDisplay.line(voltage: nil, limitAmps: 15, atsUnavailable: true, acInputVoltage: 123, shoreFlagOn: true),
+                       "123 V · 15 A limit")
+        XCTAssertEqual(ShorePowerDisplay.status(convertedVoltage: nil, atsUnavailable: true, shoreFlagOn: true), .connected)
+        XCTAssertEqual(ShorePowerDisplay.line(voltage: nil, limitAmps: nil, atsUnavailable: true, acInputVoltage: 119.8, shoreFlagOn: true),
+                       "120 V")
+
+        XCTAssertEqual(ShorePowerDisplay.status(convertedVoltage: nil, atsUnavailable: true), .unknown)
+        XCTAssertEqual(ShorePowerDisplay.line(voltage: nil, limitAmps: 15, atsUnavailable: true), "—")
+        XCTAssertEqual(ShorePowerDisplay.line(voltage: nil, limitAmps: nil), "—")
     }
 
 }
