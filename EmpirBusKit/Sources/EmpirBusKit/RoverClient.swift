@@ -6,6 +6,14 @@ import FoundationNetworking
 /// Transport abstraction so RoverClient can be tested offline without real sockets.
 public protocol RoverTransport: Sendable {
     func get(url: URL) async throws -> (Data, Int)
+    /// POST a small JSON body. Default: unsupported, so read-only test transports keep working.
+    func post(url: URL, jsonBody: Data) async throws -> (Data, Int)
+}
+
+extension RoverTransport {
+    public func post(url: URL, jsonBody: Data) async throws -> (Data, Int) {
+        throw URLError(.unsupportedURL)
+    }
 }
 
 /// Dedicated ephemeral URLSession with short, non-blocking timeouts so an offline Pi
@@ -33,6 +41,25 @@ public final class URLSessionRoverTransport: RoverTransport, @unchecked Sendable
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
         return (data, status)
     }
+
+    public func post(url: URL, jsonBody: Data) async throws -> (Data, Int) {
+        var req = URLRequest(url: url)
+        req.httpMethod = "POST"
+        req.cachePolicy = .reloadIgnoringLocalCacheData
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.httpBody = jsonBody
+        let (data, response) = try await session.data(for: req)
+        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+        return (data, status)
+    }
+}
+
+/// Outcome of asking the Pi logger to shut down cleanly.
+public enum PiShutdownResult: Equatable, Sendable {
+    /// The Pi accepted the request (HTTP 202) and will power off in a couple of seconds.
+    case accepted
+    /// The request did not go through; the message is safe to show.
+    case failed(String)
 }
 
 /// High-level UI state for the optional Solar / Rover card.
@@ -61,7 +88,8 @@ public enum RoverState: Equatable, Sendable {
     }
 }
 
-/// Strictly read-only client for the Pi Rover Boost HTTP API.
+/// Client for the Pi Rover Boost HTTP API. Reads telemetry; its only write is the
+/// user-confirmed graceful Pi shutdown (POST /system/shutdown), which powers off the Pi itself.
 /// Completely independent of EmpirBusClient.
 public actor RoverClient {
     private let transport: RoverTransport
@@ -71,6 +99,18 @@ public actor RoverClient {
 
     public init(transport: RoverTransport = URLSessionRoverTransport()) {
         self.transport = transport
+    }
+
+    /// Asks the Pi logger to record a planned shutdown and power off cleanly.
+    /// Only call after the user confirms. Never throws; an offline Pi returns .failed.
+    public func requestShutdown(baseURL: URL) async -> PiShutdownResult {
+        let request = PiShutdownRequest.build(baseURL: baseURL)
+        do {
+            let (data, status) = try await transport.post(url: request.url, jsonBody: request.body)
+            return PiShutdownRequest.interpret(status: status, data: data)
+        } catch {
+            return .failed("Pi logger not reachable")
+        }
     }
 
     public func resetCache() {

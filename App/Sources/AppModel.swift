@@ -47,6 +47,8 @@ final class AppModel {
     var roverState: RoverState = .unconfigured
     private let roverClient = RoverClient()
     private var roverPollTask: Task<Void, Never>?
+    /// Graceful Pi shutdown (Systems tab, Solar card). Independent of EmpirBus.
+    var piShutdownState: PiShutdownState = .idle
     var bytesIn = 0
     var bytesOut = 0
     var configBytes = 0
@@ -225,12 +227,26 @@ final class AppModel {
         roverState = await roverClient.fetchSnapshot(baseURL: url)
     }
 
+    /// Sends the confirmed graceful-shutdown request to the Pi. Only called after the user confirms.
+    func shutDownPi() async {
+        guard let url = RoverAPIURL.normalize(roverAPIURL) else { return }
+        if case .sending = piShutdownState { return }
+        piShutdownState = .sending
+        switch await roverClient.requestShutdown(baseURL: url) {
+        case .accepted:
+            piShutdownState = .shuttingDown
+        case .failed(let message):
+            piShutdownState = .failed(message)
+        }
+    }
+
     func updateRoverAPIURL(_ raw: String) {
         let cleaned = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         roverAPIURL = cleaned
         Task {
             await roverClient.resetCache()
             roverState = .unconfigured
+            piShutdownState = .idle
             startRoverPolling()
         }
     }
@@ -825,4 +841,12 @@ final class AppModel {
             else { heldItems[item.id] = nil; holdTasks.removeValue(forKey: item.id)?.cancel() }
         }
     }
+}
+
+/// UI state for the "Shut down Pi" control.
+enum PiShutdownState: Equatable {
+    case idle
+    case sending
+    case shuttingDown
+    case failed(String)
 }
