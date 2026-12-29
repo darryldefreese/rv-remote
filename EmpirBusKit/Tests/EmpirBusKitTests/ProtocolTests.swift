@@ -119,8 +119,17 @@ final class ConvertedValueTests: XCTestCase {
         XCTAssertEqual(ShorePowerDisplay.line(voltage: 123, limitAmps: 15), "123 V · 15 A limit")
         XCTAssertEqual(ShorePowerDisplay.line(voltage: 123.4, limitAmps: 15), "123 V · 15 A limit")
         XCTAssertEqual(ShorePowerDisplay.line(voltage: 123, limitAmps: nil), "123 V")
-        XCTAssertEqual(ShorePowerDisplay.line(voltage: 50, limitAmps: 15), "None")
+        XCTAssertEqual(ShorePowerDisplay.line(voltage: 50, limitAmps: 15), "Off")
         XCTAssertEqual(ShorePowerDisplay.line(voltage: nil, limitAmps: 15), "—")
+        XCTAssertEqual(ShorePowerDisplay.status(convertedVoltage: 123), .connected)
+        XCTAssertEqual(ShorePowerDisplay.status(convertedVoltage: 0), .disconnected)
+        XCTAssertEqual(ShorePowerDisplay.status(convertedVoltage: nil), .unknown)
+        // Unavailable 251 with a stored 0 V raw is off-shore, not unknown.
+        XCTAssertEqual(ShorePowerDisplay.status(convertedVoltage: nil, raw: 0, valueType: 27), .disconnected)
+        XCTAssertEqual(ShorePowerDisplay.line(voltage: nil, limitAmps: 15, raw: 0, valueType: 27), "Off")
+        // Unavailable 251 with a stored on-shore voltage stays unknown rather than claiming Off.
+        XCTAssertEqual(ShorePowerDisplay.status(convertedVoltage: nil, raw: 123_000, valueType: 27), .unknown)
+        XCTAssertEqual(ShorePowerDisplay.line(voltage: nil, limitAmps: nil, raw: 123_000, valueType: 27), "—")
     }
 
 }

@@ -893,33 +893,36 @@
           "channels": [
             {
               "id": 107,
-              "name": "Sofa Up",
-              "role": "hold"
-            },
-            {
-              "id": 108,
-              "name": "Sofa Down",
-              "role": "hold"
+              "name": "Sofa",
+              "role": "hold",
+              "pair": 108,
+              "labels": [
+                "Up",
+                "Down"
+              ],
+              "symbol": "chair.lounge.fill"
             },
             {
               "id": 46,
-              "name": "Driver Ottoman Out",
-              "role": "hold"
-            },
-            {
-              "id": 47,
-              "name": "Driver Ottoman In",
-              "role": "hold"
+              "name": "Driver Ottoman",
+              "role": "hold",
+              "pair": 47,
+              "labels": [
+                "Out",
+                "In"
+              ],
+              "symbol": "arrow.left.and.right"
             },
             {
               "id": 48,
-              "name": "Passenger Ottoman Out",
-              "role": "hold"
-            },
-            {
-              "id": 49,
-              "name": "Passenger Ottoman In",
-              "role": "hold"
+              "name": "Passenger Ottoman",
+              "role": "hold",
+              "pair": 49,
+              "labels": [
+                "Out",
+                "In"
+              ],
+              "symbol": "arrow.left.and.right"
             }
           ]
         },

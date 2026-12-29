@@ -119,15 +119,41 @@ public enum ShorePowerDisplay {
     /// Line voltage above this means shore is connected (about 123 V in the Nov 30 capture).
     public static let connectedThreshold: Double = 60
 
+    /// Home Power Shore row: on, off (running on battery), or no reading yet.
+    public enum Status: Equatable, Sendable {
+        case unknown
+        case disconnected
+        case connected
+    }
+
+    /// Classify ATS Line 1 Voltage (251) for the Home Power card.
+    /// A usable converted reading wins. If that reading is missing because 251 is
+    /// unavailable, a stored raw of 0 V / under the threshold still counts as
+    /// disconnected so the card does not show a dash for "not on shore". No state
+    /// and no raw value stay unknown.
+    public static func status(convertedVoltage: Double?, raw: Int32? = nil, valueType: Int? = nil) -> Status {
+        if let v = convertedVoltage {
+            return v > connectedThreshold ? .connected : .disconnected
+        }
+        if let raw, let v = ValueFormatter.value(raw: raw, type: valueType ?? 27), v <= connectedThreshold {
+            return .disconnected
+        }
+        return .unknown
+    }
+
     /// "123 V · 15 A limit" when connected and 237 has a value; "123 V" if the limit is unknown;
-    /// "None" when not connected; "—" when there is no voltage reading.
-    public static func line(voltage: Double?, limitAmps: Double?) -> String {
-        guard let v = voltage else { return "—" }
-        guard v > connectedThreshold else { return "None" }
-        let volts = String(format: "%.0f V", v)
-        guard let a = limitAmps else { return volts }
-        let amps = abs(a - a.rounded()) < 0.05 ? String(format: "%.0f A", a) : String(format: "%.1f A", a)
-        return "\(volts) · \(amps) limit"
+    /// "Off" when not connected; "—" when there is no voltage reading.
+    public static func line(voltage: Double?, limitAmps: Double?, raw: Int32? = nil, valueType: Int? = nil) -> String {
+        switch status(convertedVoltage: voltage, raw: raw, valueType: valueType) {
+        case .unknown: return "—"
+        case .disconnected: return "Off"
+        case .connected:
+            guard let v = voltage else { return "—" }
+            let volts = String(format: "%.0f V", v)
+            guard let a = limitAmps else { return volts }
+            let amps = abs(a - a.rounded()) < 0.05 ? String(format: "%.0f A", a) : String(format: "%.1f A", a)
+            return "\(volts) · \(amps) limit"
+        }
     }
 }
 

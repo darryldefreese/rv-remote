@@ -147,7 +147,7 @@ add `App/RVRemote.entitlements` as the Code Signing Entitlements file, and in th
   shore is connected, and **Inverter Draw Voltage / Current** when it is not (same shore
   gate as the AC Input rows: ATS Line 1 Voltage, channel 251). The readings stay visible either way.
 * **Home** shows inside temperature (channel 94), battery state of charge + voltage/current,
-  fresh/grey/black tanks, shore power (voltage and the current limit when connected), and quick actions: water pump, **Interior
+  fresh/grey/black tanks, Shore (voltage and the current limit when connected; **Off** and **On battery** when unplugged; "—" when the reading is unknown), and quick actions: water pump, **Interior
   Lights** (on when any interior light is actually on, "3 on"; switching it sends All Interior
   ON or OFF), **Raise All Blinds / Lower All Blinds**, and the awning. When the Timberline is
   on, the Inside card adds e.g. "Timberline · Diesel · Burner on" (flame turns orange only
@@ -193,10 +193,12 @@ it unavailable. 109/110 is labelled "Mid Blind".
 
 ### Seating (press and hold)
 
-The sofa and ottomans move only while you hold the button: press is sent on touch-down and
-release on touch-up. Release is also sent if the row scrolls away, the app backgrounds, or
-after 30 s. **Over a slow or lossy link a release can arrive late or be lost** if the
-connection drops mid-hold, and what the controller does then is unknown. Keep holds short.
+Each seating item is one row like a blind: **Sofa** with **[Up] [Down]**, and each ottoman
+with **[Out] [In]** side by side. The sofa and ottomans move only while you hold the button:
+press is sent on touch-down and release on touch-up. Release is also sent if the row scrolls
+away, the app backgrounds, or after 30 s. **Over a slow or lossy link a release can arrive
+late or be lost** if the connection drops mid-hold, and what the controller does then is
+unknown. Keep holds short. The same rows appear on the Home Seating card and under More ▸ Seating.
 
 ### What gets hidden
 

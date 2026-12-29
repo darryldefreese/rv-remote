@@ -116,17 +116,22 @@ final class VisibilityTests: XCTestCase {
     }
 
     func testHomeShoreRowDoesNotFlickerToMissingDuringVoltageFlap() {
-        // Home Power card always shows the Shore row. 251 at 0 V is "None"; a 0x80 flap
+        // Home Power card always shows the Shore row. 251 at 0 V is "Off"; a 0x80 flap
         // during grace must not become nil ("—").
         var s = ChannelState(id: 251)
         applyScalar(&s, type: 27, raw: 0, flags: 0, at: t0)
         XCTAssertEqual(s.converted(fallbackType: 27, now: t0), 0)
-        XCTAssertEqual(ShorePowerDisplay.line(voltage: s.converted(fallbackType: 27, now: t0), limitAmps: nil), "None")
+        XCTAssertEqual(ShorePowerDisplay.line(voltage: s.converted(fallbackType: 27, now: t0), limitAmps: nil), "Off")
         applyScalar(&s, type: 27, raw: 0, flags: 0x80, at: t0.addingTimeInterval(1))
         let v = s.converted(fallbackType: 27, now: t0.addingTimeInterval(1.5))
         XCTAssertEqual(v, 0)
-        XCTAssertEqual(ShorePowerDisplay.line(voltage: v, limitAmps: nil), "None")
+        XCTAssertEqual(ShorePowerDisplay.line(voltage: v, limitAmps: nil), "Off")
         XCTAssertNotEqual(ShorePowerDisplay.line(voltage: v, limitAmps: nil), "—")
+        // After the sensor hide grace, converted is nil; the stored 0 V raw still means Off.
+        let later = t0.addingTimeInterval(1 + ChannelState.unavailableHideGrace + 1)
+        XCTAssertNil(s.converted(fallbackType: 27, now: later))
+        XCTAssertEqual(ShorePowerDisplay.line(voltage: s.converted(fallbackType: 27, now: later),
+                                              limitAmps: nil, raw: s.rawValue, valueType: s.valueType), "Off")
     }
 
 
@@ -144,7 +149,7 @@ final class VisibilityTests: XCTestCase {
         XCTAssertFalse(ShorePresence.isPresent(voltage: 50, previously: false))
         XCTAssertFalse(ShorePresence.isPresent(voltage: 20, previously: true))
         XCTAssertEqual(ShorePowerDisplay.line(voltage: 123, limitAmps: nil), "123 V")
-        XCTAssertEqual(ShorePowerDisplay.line(voltage: 0, limitAmps: nil), "None")
+        XCTAssertEqual(ShorePowerDisplay.line(voltage: 0, limitAmps: nil), "Off")
     }
 
     func testACInputHiddenWhenUnpluggedDespiteOwnFlagFlap() {
