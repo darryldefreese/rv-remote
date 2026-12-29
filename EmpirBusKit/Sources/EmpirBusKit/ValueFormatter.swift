@@ -164,7 +164,7 @@ public enum ShorePowerDisplay {
     }
 
     /// "123 V · 15 A limit" when connected and 237 has a value; "123 V" if the limit is unknown;
-    /// "Off" when not connected; "—" when there is no voltage reading.
+    /// "Unplugged" when not connected; "—" when there is no voltage reading.
     public static func line(voltage: Double?,
                             limitAmps: Double?,
                             raw: Int32? = nil,
@@ -175,7 +175,7 @@ public enum ShorePowerDisplay {
         switch status(convertedVoltage: voltage, raw: raw, valueType: valueType,
                       atsUnavailable: atsUnavailable, acInputVoltage: acInputVoltage, shoreFlagOn: shoreFlagOn) {
         case .unknown: return "—"
-        case .disconnected: return "Off"
+        case .disconnected: return "Unplugged"
         case .connected:
             guard let v = connectedVoltage(atsVoltage: voltage, atsUnavailable: atsUnavailable, acInputVoltage: acInputVoltage) else {
                 return "On"

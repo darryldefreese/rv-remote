@@ -116,16 +116,16 @@ final class VisibilityTests: XCTestCase {
     }
 
     func testHomeShoreRowDoesNotFlickerToMissingDuringVoltageFlap() {
-        // Home Power card always shows the Shore row. 251 at 0 V is "Off"; a 0x80 flap
+        // Home Power card always shows the Shore row. 251 at 0 V is "Unplugged"; a 0x80 flap
         // during grace must not become nil ("—").
         var s = ChannelState(id: 251)
         applyScalar(&s, type: 27, raw: 0, flags: 0, at: t0)
         XCTAssertEqual(s.converted(fallbackType: 27, now: t0), 0)
-        XCTAssertEqual(ShorePowerDisplay.line(voltage: s.converted(fallbackType: 27, now: t0), limitAmps: nil), "Off")
+        XCTAssertEqual(ShorePowerDisplay.line(voltage: s.converted(fallbackType: 27, now: t0), limitAmps: nil), "Unplugged")
         applyScalar(&s, type: 27, raw: 0, flags: 0x80, at: t0.addingTimeInterval(1))
         let v = s.converted(fallbackType: 27, now: t0.addingTimeInterval(1.5))
         XCTAssertEqual(v, 0)
-        XCTAssertEqual(ShorePowerDisplay.line(voltage: v, limitAmps: nil), "Off")
+        XCTAssertEqual(ShorePowerDisplay.line(voltage: v, limitAmps: nil), "Unplugged")
         XCTAssertNotEqual(ShorePowerDisplay.line(voltage: v, limitAmps: nil), "—")
         // After the sensor hide grace, converted is nil. Unavailable 251 alone stays unknown
         // unless AC Input 231 or Shore flag 245 agrees that shore is off.
@@ -133,8 +133,8 @@ final class VisibilityTests: XCTestCase {
         XCTAssertNil(s.converted(fallbackType: 27, now: later))
         XCTAssertEqual(ShorePowerDisplay.line(voltage: s.converted(fallbackType: 27, now: later),
                                               limitAmps: nil, atsUnavailable: true), "—")
-        XCTAssertEqual(ShorePowerDisplay.line(voltage: nil, limitAmps: nil, atsUnavailable: true, shoreFlagOn: false), "Off")
-        XCTAssertEqual(ShorePowerDisplay.line(voltage: nil, limitAmps: nil, atsUnavailable: true, acInputVoltage: 0), "Off")
+        XCTAssertEqual(ShorePowerDisplay.line(voltage: nil, limitAmps: nil, atsUnavailable: true, shoreFlagOn: false), "Unplugged")
+        XCTAssertEqual(ShorePowerDisplay.line(voltage: nil, limitAmps: nil, atsUnavailable: true, acInputVoltage: 0), "Unplugged")
     }
 
 
@@ -152,7 +152,7 @@ final class VisibilityTests: XCTestCase {
         XCTAssertFalse(ShorePresence.isPresent(voltage: 50, previously: false))
         XCTAssertFalse(ShorePresence.isPresent(voltage: 20, previously: true))
         XCTAssertEqual(ShorePowerDisplay.line(voltage: 123, limitAmps: nil), "123 V")
-        XCTAssertEqual(ShorePowerDisplay.line(voltage: 0, limitAmps: nil), "Off")
+        XCTAssertEqual(ShorePowerDisplay.line(voltage: 0, limitAmps: nil), "Unplugged")
         // 251 unavailable: fall back to AC Input 231, then Shore flag 245.
         XCTAssertFalse(ShorePresence.isPresent(voltage: nil, previously: true, atsUnavailable: true, acInputVoltage: 0))
         XCTAssertFalse(ShorePresence.isPresent(voltage: nil, previously: true, atsUnavailable: true, shoreFlagOn: false))

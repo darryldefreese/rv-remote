@@ -119,7 +119,7 @@ final class ConvertedValueTests: XCTestCase {
         XCTAssertEqual(ShorePowerDisplay.line(voltage: 123, limitAmps: 15), "123 V · 15 A limit")
         XCTAssertEqual(ShorePowerDisplay.line(voltage: 123.4, limitAmps: 15), "123 V · 15 A limit")
         XCTAssertEqual(ShorePowerDisplay.line(voltage: 123, limitAmps: nil), "123 V")
-        XCTAssertEqual(ShorePowerDisplay.line(voltage: 50, limitAmps: 15), "Off")
+        XCTAssertEqual(ShorePowerDisplay.line(voltage: 50, limitAmps: 15), "Unplugged")
         XCTAssertEqual(ShorePowerDisplay.line(voltage: nil, limitAmps: 15), "—")
         XCTAssertEqual(ShorePowerDisplay.status(convertedVoltage: 123), .connected)
         XCTAssertEqual(ShorePowerDisplay.status(convertedVoltage: 0), .disconnected)
@@ -133,10 +133,10 @@ final class ConvertedValueTests: XCTestCase {
     /// and Shore flag 245, matching the Pi logger fallback order.
     func testShoreFallbackWhenATSVoltageUnavailable() {
         XCTAssertEqual(ShorePowerDisplay.status(convertedVoltage: nil, atsUnavailable: true, shoreFlagOn: false), .disconnected)
-        XCTAssertEqual(ShorePowerDisplay.line(voltage: nil, limitAmps: nil, atsUnavailable: true, shoreFlagOn: false), "Off")
+        XCTAssertEqual(ShorePowerDisplay.line(voltage: nil, limitAmps: nil, atsUnavailable: true, shoreFlagOn: false), "Unplugged")
 
         XCTAssertEqual(ShorePowerDisplay.status(convertedVoltage: nil, atsUnavailable: true, acInputVoltage: 0), .disconnected)
-        XCTAssertEqual(ShorePowerDisplay.line(voltage: nil, limitAmps: 15, atsUnavailable: true, acInputVoltage: 0), "Off")
+        XCTAssertEqual(ShorePowerDisplay.line(voltage: nil, limitAmps: 15, atsUnavailable: true, acInputVoltage: 0), "Unplugged")
 
         XCTAssertEqual(ShorePowerDisplay.status(convertedVoltage: nil, atsUnavailable: true, acInputVoltage: 123, shoreFlagOn: true), .connected)
         XCTAssertEqual(ShorePowerDisplay.line(voltage: nil, limitAmps: 15, atsUnavailable: true, acInputVoltage: 123, shoreFlagOn: true),
