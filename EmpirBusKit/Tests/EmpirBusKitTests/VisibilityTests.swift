@@ -127,11 +127,14 @@ final class VisibilityTests: XCTestCase {
         XCTAssertEqual(v, 0)
         XCTAssertEqual(ShorePowerDisplay.line(voltage: v, limitAmps: nil), "Off")
         XCTAssertNotEqual(ShorePowerDisplay.line(voltage: v, limitAmps: nil), "—")
-        // After the sensor hide grace, converted is nil; the stored 0 V raw still means Off.
+        // After the sensor hide grace, converted is nil. Unavailable 251 alone stays unknown
+        // unless AC Input 231 or Shore flag 245 agrees that shore is off.
         let later = t0.addingTimeInterval(1 + ChannelState.unavailableHideGrace + 1)
         XCTAssertNil(s.converted(fallbackType: 27, now: later))
         XCTAssertEqual(ShorePowerDisplay.line(voltage: s.converted(fallbackType: 27, now: later),
-                                              limitAmps: nil, raw: s.rawValue, valueType: s.valueType), "Off")
+                                              limitAmps: nil, atsUnavailable: true), "—")
+        XCTAssertEqual(ShorePowerDisplay.line(voltage: nil, limitAmps: nil, atsUnavailable: true, shoreFlagOn: false), "Off")
+        XCTAssertEqual(ShorePowerDisplay.line(voltage: nil, limitAmps: nil, atsUnavailable: true, acInputVoltage: 0), "Off")
     }
 
 
@@ -150,6 +153,13 @@ final class VisibilityTests: XCTestCase {
         XCTAssertFalse(ShorePresence.isPresent(voltage: 20, previously: true))
         XCTAssertEqual(ShorePowerDisplay.line(voltage: 123, limitAmps: nil), "123 V")
         XCTAssertEqual(ShorePowerDisplay.line(voltage: 0, limitAmps: nil), "Off")
+        // 251 unavailable: fall back to AC Input 231, then Shore flag 245.
+        XCTAssertFalse(ShorePresence.isPresent(voltage: nil, previously: true, atsUnavailable: true, acInputVoltage: 0))
+        XCTAssertFalse(ShorePresence.isPresent(voltage: nil, previously: true, atsUnavailable: true, shoreFlagOn: false))
+        XCTAssertTrue(ShorePresence.isPresent(voltage: nil, previously: false, atsUnavailable: true, acInputVoltage: 123))
+        XCTAssertTrue(ShorePresence.isPresent(voltage: nil, previously: false, atsUnavailable: true, shoreFlagOn: true))
+        XCTAssertTrue(ShorePresence.isPresent(voltage: nil, previously: true, atsUnavailable: true),
+                      "no fallback keeps the last decision")
     }
 
     func testACInputHiddenWhenUnpluggedDespiteOwnFlagFlap() {

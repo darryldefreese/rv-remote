@@ -129,7 +129,13 @@ final class ConfigTests: XCTestCase {
         XCTAssertEqual(items.first { $0.id == 78 }?.statusChannel, 83)
         // interior temperature is surfaced
         XCTAssertEqual(profile.dashboard?["interiorTemp"], 94)
+        XCTAssertEqual(profile.dashboard?["shoreVoltage"], 251)
         XCTAssertEqual(profile.dashboard?["shoreLimit"], 237)
+        XCTAssertEqual(items.first { $0.id == 231 }?.label, "AC Input Voltage")
+        XCTAssertEqual(items.first { $0.id == 245 }?.label, "Shore")
+        XCTAssertEqual(ShorePowerDisplay.atsVoltageChannel, 251)
+        XCTAssertEqual(ShorePowerDisplay.acInputVoltageChannel, 231)
+        XCTAssertEqual(ShorePowerDisplay.shoreFlagChannel, 245)
         XCTAssertEqual(profile.dashboard?["engineRPM"], 104)
         XCTAssertNil(profile.dashboard?["solarWatts"])
         XCTAssertEqual(items.first { $0.id == 87 }?.label, "Heater")

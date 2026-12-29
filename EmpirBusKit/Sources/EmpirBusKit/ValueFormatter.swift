@@ -118,6 +118,12 @@ extension ProfileUnit {
 public enum ShorePowerDisplay {
     /// Line voltage above this means shore is connected (about 123 V in the Nov 30 capture).
     public static let connectedThreshold: Double = 60
+    /// ATS Line 1 Voltage.
+    public static let atsVoltageChannel = 251
+    /// Charger AC Input Voltage (same row as Systems ▸ AC Input Voltage).
+    public static let acInputVoltageChannel = 231
+    /// Shore indicator (profile name "Shore"; Garmin "Generator vs Shore Status").
+    public static let shoreFlagChannel = 245
 
     /// Home Power Shore row: on, off (running on battery), or no reading yet.
     public enum Status: Equatable, Sendable {
@@ -126,29 +132,54 @@ public enum ShorePowerDisplay {
         case connected
     }
 
-    /// Classify ATS Line 1 Voltage (251) for the Home Power card.
-    /// A usable converted reading wins. If that reading is missing because 251 is
-    /// unavailable, a stored raw of 0 V / under the threshold still counts as
-    /// disconnected so the card does not show a dash for "not on shore". No state
-    /// and no raw value stay unknown.
-    public static func status(convertedVoltage: Double?, raw: Int32? = nil, valueType: Int? = nil) -> Status {
-        if let v = convertedVoltage {
+    /// Classify shore for the Home Power card.
+    /// Order matches the Pi logger: ATS 251 if it has a usable voltage; else charger
+    /// AC Input 231; else Shore flag 245 (0 = off, 1 = on); else unknown.
+    /// Off shore the Garmin marks 251 unavailable, so a missing/unavailable 251 is
+    /// not treated as Off unless 231 or 245 agrees.
+    public static func status(convertedVoltage: Double?,
+                              raw: Int32? = nil,
+                              valueType: Int? = nil,
+                              atsUnavailable: Bool = false,
+                              acInputVoltage: Double? = nil,
+                              shoreFlagOn: Bool? = nil) -> Status {
+        if !atsUnavailable, let v = convertedVoltage {
             return v > connectedThreshold ? .connected : .disconnected
         }
-        if let raw, let v = ValueFormatter.value(raw: raw, type: valueType ?? 27), v <= connectedThreshold {
-            return .disconnected
+        if let ac = acInputVoltage {
+            return ac > connectedThreshold ? .connected : .disconnected
+        }
+        if let on = shoreFlagOn {
+            return on ? .connected : .disconnected
         }
         return .unknown
     }
 
+    /// Voltage shown on the connected Shore line: ATS 251 when usable, otherwise AC Input 231.
+    public static func connectedVoltage(atsVoltage: Double?, atsUnavailable: Bool = false, acInputVoltage: Double? = nil) -> Double? {
+        if !atsUnavailable, let v = atsVoltage, v > connectedThreshold { return v }
+        if let ac = acInputVoltage, ac > connectedThreshold { return ac }
+        if !atsUnavailable { return atsVoltage }
+        return acInputVoltage
+    }
+
     /// "123 V · 15 A limit" when connected and 237 has a value; "123 V" if the limit is unknown;
     /// "Off" when not connected; "—" when there is no voltage reading.
-    public static func line(voltage: Double?, limitAmps: Double?, raw: Int32? = nil, valueType: Int? = nil) -> String {
-        switch status(convertedVoltage: voltage, raw: raw, valueType: valueType) {
+    public static func line(voltage: Double?,
+                            limitAmps: Double?,
+                            raw: Int32? = nil,
+                            valueType: Int? = nil,
+                            atsUnavailable: Bool = false,
+                            acInputVoltage: Double? = nil,
+                            shoreFlagOn: Bool? = nil) -> String {
+        switch status(convertedVoltage: voltage, raw: raw, valueType: valueType,
+                      atsUnavailable: atsUnavailable, acInputVoltage: acInputVoltage, shoreFlagOn: shoreFlagOn) {
         case .unknown: return "—"
         case .disconnected: return "Off"
         case .connected:
-            guard let v = voltage else { return "—" }
+            guard let v = connectedVoltage(atsVoltage: voltage, atsUnavailable: atsUnavailable, acInputVoltage: acInputVoltage) else {
+                return "On"
+            }
             let volts = String(format: "%.0f V", v)
             guard let a = limitAmps else { return volts }
             let amps = abs(a - a.rounded()) < 0.05 ? String(format: "%.0f A", a) : String(format: "%.1f A", a)
@@ -158,17 +189,28 @@ public enum ShorePowerDisplay {
 }
 
 
-/// Whether shore power is present, from ATS Line 1 Voltage (channel 251). This is the
-/// same reading the Home Power card uses. Hysteresis avoids chatter around the 60 V
-/// threshold; a missing sample keeps the previous decision so a 0x80 flap on 251
-/// does not blink the charger AC Input rows.
+/// Whether shore power is present. Uses the same fallback order as the Home Power card:
+/// ATS Line 1 Voltage (251) when usable, else charger AC Input (231), else Shore flag (245).
+/// Hysteresis on 251 avoids chatter around the 60 V threshold. A missing 251 with no
+/// fallback keeps the previous decision so a 0x80 flap does not blink AC Input rows.
 public enum ShorePresence {
     public static let connectThreshold: Double = ShorePowerDisplay.connectedThreshold
     public static let disconnectThreshold: Double = 30
 
-    public static func isPresent(voltage: Double?, previously: Bool) -> Bool {
-        guard let v = voltage else { return previously }
-        if previously { return v > disconnectThreshold }
-        return v > connectThreshold
+    public static func isPresent(voltage: Double?, previously: Bool,
+                                 atsUnavailable: Bool = false,
+                                 acInputVoltage: Double? = nil,
+                                 shoreFlagOn: Bool? = nil) -> Bool {
+        if !atsUnavailable, let v = voltage {
+            if previously { return v > disconnectThreshold }
+            return v > connectThreshold
+        }
+        if let ac = acInputVoltage {
+            return ac > connectThreshold
+        }
+        if let on = shoreFlagOn {
+            return on
+        }
+        return previously
     }
 }
