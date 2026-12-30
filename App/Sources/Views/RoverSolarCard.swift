@@ -182,11 +182,11 @@ struct RoverSolarCard: View {
     }
 
     /// "Shut down Pi": asks the Pi logger to power off cleanly before the RV is turned off.
-    /// Disabled while the Pi is offline, while sending, and after the Pi accepted.
+    /// Disabled while the Pi is offline, while sending, while shutting down, and after it is off.
     @ViewBuilder
     private func piShutdownControl(enabled: Bool) -> some View {
         let state = model.piShutdownState
-        let busy = state == .sending || state == .shuttingDown
+        let busy = state == .sending || state == .shuttingDown || state == .poweredOff
         VStack(alignment: .leading, spacing: 6) {
             Divider()
             HStack(spacing: 10) {
@@ -218,9 +218,23 @@ struct RoverSolarCard: View {
     private func piShutdownStatus(state: PiShutdownState, enabled: Bool) -> some View {
         switch state {
         case .shuttingDown:
-            Label("Pi shutting down", systemImage: "checkmark.circle.fill")
+            HStack(spacing: 6) {
+                ProgressView()
+                    .controlSize(.mini)
+                Text(PiShutdownPresentation.statusLabel(for: state) ?? "Shutting down Pi…")
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+            }
+            .font(.caption)
+            .foregroundStyle(.secondary)
+            .accessibilityElement(children: .combine)
+        case .poweredOff:
+            Label(PiShutdownPresentation.statusLabel(for: state) ?? "Safe to unplug", systemImage: "checkmark.circle.fill")
                 .font(.caption)
                 .foregroundStyle(.green)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .accessibilityLabel(PiShutdownPresentation.accessibilityLabel(for: state) ?? "Pi is off, safe to unplug")
         case .failed(let message):
             Text(message)
                 .font(.caption)
