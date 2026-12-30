@@ -49,6 +49,8 @@ final class AppModel {
     private var roverPollTask: Task<Void, Never>?
     /// Graceful Pi shutdown (Systems tab, Solar card). Independent of EmpirBus.
     var piShutdownState: PiShutdownState = .idle
+    private var piShutdownMonitor = PiShutdownMonitor()
+    private var piShutdownTimeoutTask: Task<Void, Never>?
     var bytesIn = 0
     var bytesOut = 0
     var configBytes = 0
@@ -188,13 +190,16 @@ final class AppModel {
 
     // MARK: Optional Solar / Rover polling (decoupled from EmpirBus)
 
-    /// Starts (or restarts) independent 60-second polling for the read-only Pi Rover API.
+    /// Starts (or restarts) independent polling for the read-only Pi Rover API.
+    /// Normally every 60 s; faster while a Pi shutdown is in progress or waiting for the Pi to return.
     /// Never blocks EmpirBus or app UI; stops cleanly when the URL is blank.
     func startRoverPolling() {
         roverPollTask?.cancel()
         roverPollTask = nil
         guard let url = RoverAPIURL.normalize(roverAPIURL) else {
             roverState = .unconfigured
+            piShutdownTimeoutTask?.cancel()
+            piShutdownTimeoutTask = nil
             return
         }
         if case .unconfigured = roverState {
@@ -203,17 +208,22 @@ final class AppModel {
         roverPollTask = Task { [weak self] in
             while !Task.isCancelled {
                 guard let self else { return }
+                let generation = self.piShutdownMonitor.pollGeneration
                 let state = await self.roverClient.fetchSnapshot(baseURL: url)
                 if Task.isCancelled { return }
-                self.roverState = state
-                try? await Task.sleep(nanoseconds: 60_000_000_000)
+                self.applyRoverSnapshot(state, generation: generation)
+                try? await Task.sleep(nanoseconds: self.piShutdownMonitor.pollIntervalNanoseconds)
             }
         }
+        schedulePiShutdownTimeoutIfNeeded()
     }
 
     func stopRoverPolling() {
+        piShutdownMonitor.noteWatchInterrupted()
         roverPollTask?.cancel()
         roverPollTask = nil
+        piShutdownTimeoutTask?.cancel()
+        piShutdownTimeoutTask = nil
     }
 
     func refreshRover() async {
@@ -224,19 +234,25 @@ final class AppModel {
         if case .unconfigured = roverState {
             roverState = .loading(lastKnown: nil, history: [])
         }
-        roverState = await roverClient.fetchSnapshot(baseURL: url)
+        let generation = piShutdownMonitor.pollGeneration
+        let state = await roverClient.fetchSnapshot(baseURL: url)
+        applyRoverSnapshot(state, generation: generation)
     }
 
     /// Sends the confirmed graceful-shutdown request to the Pi. Only called after the user confirms.
     func shutDownPi() async {
         guard let url = RoverAPIURL.normalize(roverAPIURL) else { return }
-        if case .sending = piShutdownState { return }
-        piShutdownState = .sending
+        guard piShutdownMonitor.beginSending() else { return }
+        publishPiShutdownState()
         switch await roverClient.requestShutdown(baseURL: url) {
         case .accepted:
-            piShutdownState = .shuttingDown
+            piShutdownMonitor.requestAccepted()
+            publishPiShutdownState()
+            // Poll immediately and faster until the Pi stops answering.
+            startRoverPolling()
         case .failed(let message):
-            piShutdownState = .failed(message)
+            piShutdownMonitor.requestFailed(message)
+            publishPiShutdownState()
         }
     }
 
@@ -246,8 +262,47 @@ final class AppModel {
         Task {
             await roverClient.resetCache()
             roverState = .unconfigured
-            piShutdownState = .idle
+            piShutdownMonitor.reset()
+            publishPiShutdownState()
             startRoverPolling()
+        }
+    }
+
+    private func applyRoverSnapshot(_ state: RoverState, generation: Int) {
+        roverState = state
+        piShutdownMonitor.applyPoll(reachable: state.piIsReachable, generation: generation)
+        if piShutdownMonitor.hasTimedOut() {
+            piShutdownMonitor.applyTimeout(reachable: state.piIsReachable)
+        }
+        publishPiShutdownState()
+        if case .shuttingDown = piShutdownMonitor.state {
+            schedulePiShutdownTimeoutIfNeeded()
+        } else {
+            piShutdownTimeoutTask?.cancel()
+            piShutdownTimeoutTask = nil
+        }
+    }
+
+    private func publishPiShutdownState() {
+        piShutdownState = piShutdownMonitor.state
+    }
+
+    private func schedulePiShutdownTimeoutIfNeeded() {
+        piShutdownTimeoutTask?.cancel()
+        piShutdownTimeoutTask = nil
+        guard case .shuttingDown = piShutdownMonitor.state, let acceptedAt = piShutdownMonitor.acceptedAt else { return }
+        let remaining = PiShutdownMonitor.offlineTimeout - Date().timeIntervalSince(acceptedAt)
+        piShutdownTimeoutTask = Task { [weak self] in
+            if remaining > 0 {
+                try? await Task.sleep(nanoseconds: UInt64(remaining * 1_000_000_000))
+            }
+            guard let self, !Task.isCancelled else { return }
+            guard case .shuttingDown = self.piShutdownMonitor.state else { return }
+            guard let url = RoverAPIURL.normalize(self.roverAPIURL) else { return }
+            let generation = self.piShutdownMonitor.pollGeneration
+            let state = await self.roverClient.fetchSnapshot(baseURL: url)
+            if Task.isCancelled { return }
+            self.applyRoverSnapshot(state, generation: generation)
         }
     }
 
@@ -856,10 +911,3 @@ final class AppModel {
     }
 }
 
-/// UI state for the "Shut down Pi" control.
-enum PiShutdownState: Equatable {
-    case idle
-    case sending
-    case shuttingDown
-    case failed(String)
-}
