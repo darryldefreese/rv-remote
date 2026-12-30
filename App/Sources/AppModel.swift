@@ -586,6 +586,11 @@ final class AppModel {
     /// Display string for any sensor ("72.0 °F", "88 %", "13.28 V"; raw integer if unscaled).
     func text(_ id: Int?) -> String {
         guard let id, let st = states[id] else { return "—" }
+        // Systems ▸ Battery ▸ Power: signed net watts from EmpirBus V × I (225 fallback).
+        if id == (dashboard["batteryPower"] ?? AlternatorSnapshot.housePowerChannel) {
+            if st.isEffectivelyUnavailable() { return "—" }
+            return alternator.powerText
+        }
         if let u = units[id] {
             guard let raw = st.rawValue, !st.isEffectivelyUnavailable() else { return "—" }
             return u.format(raw: raw, temperature: temperatureUnit)

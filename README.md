@@ -18,7 +18,7 @@ heartbeat every 4 s. That fits Starlink Standby Mode (up to 500 kbps) easily.
 
 | Path | What |
 |---|---|
-| `EmpirBusKit/` | Swift package with all protocol logic (frames, commands, status decoding, session/heartbeat, reconnect, config loader + cache, state cache, catalog). Unit-tested: `cd EmpirBusKit && swift test` (111 tests). |
+| `EmpirBusKit/` | Swift package with all protocol logic (frames, commands, status decoding, session/heartbeat, reconnect, config loader + cache, state cache, catalog). Unit-tested: `cd EmpirBusKit && swift test` (137 tests). |
 | `EmpirBusKit/Sources/rvctl` | Command-line client built on the same code: `swift run rvctl --host 192.168.1.100:8888` |
 | `App/` | Native SwiftUI iOS 17 / Mac Catalyst app (tabs, Home dashboard, Info.plist, entitlements, bundled Grech profile) |
 | `project.yml` | XcodeGen spec that generates `RVRemote.xcodeproj` |
@@ -146,8 +146,8 @@ add `App/RVRemote.entitlements` as the Code Signing Entitlements file, and in th
   On Systems, the MultiPlus DC rows are labelled **Charger Output Voltage / Current** when
   shore is connected, and **Inverter Draw Voltage / Current** when it is not (same shore
   gate as the AC Input rows: ATS Line 1 Voltage, channel 251). The readings stay visible either way.
-* **Home** shows inside temperature (channel 94), battery state of charge + voltage/current,
-  fresh/grey/black tanks, Shore (voltage and the current limit when connected; **Unplugged** and **On battery** when unplugged; "—" when the reading is unknown), optional Solar PV watts from the same Pi Rover API as Systems (hidden when the Pi has no reading), and quick actions: water pump, **Interior
+* **Home** shows inside temperature (channel 94), battery state of charge + voltage/current/net watts,
+  fresh/grey/black tanks, Shore (voltage and the current limit when connected; **Unplugged** and **On battery** when unplugged, with house-battery net watts; "—" when the reading is unknown), optional Solar PV watts from the same Pi Rover API as Systems (hidden when the Pi has no reading), and quick actions: water pump, **Interior
   Lights** (on when any interior light is actually on, "3 on"; switching it sends All Interior
   ON or OFF), **Raise All Blinds / Lower All Blinds**, and the awning. When the Timberline is
   on, the Inside card adds e.g. "Timberline · Diesel · Burner on" (flame turns orange only

@@ -348,7 +348,7 @@ No exterior/outside air temperature channel exists in this config.
 
 - 104 Engine RPM is format 19, scaled ×1000 on the wire: raw 716250–729875 = 716–730 rpm at idle; 0 or unavailable when the engine is off. Systems ▸ Secondary Alternator shows this as integer rpm (e.g. 720 rpm) and does not use the Raspberry Pi / Rover API.
 - 105 Charge Current and 106 Charge Voltage stayed at placeholder values (1059.9 A / 2634.2 V) even while the engine was running and charging. The app keeps 105/106 hidden and never displays those placeholders.
-- House battery current 219 and voltage 218 showed live net charging while idling: +37.5 A to +44.6 A at 53.6 V, about 2.0–2.4 kW into the 51.2 V house bank. The Alternator card uses those Garmin channels for net charge / draw.
+- House battery current 219 and voltage 218 showed live net charging while idling: +37.5 A to +44.6 A at 53.6 V, about 2.0–2.4 kW into the 51.2 V house bank. Home Battery, Home Power (when unplugged), Systems Battery Power, and the Alternator card show net watts from those Garmin channels (V × I, with channel 225 as fallback).
 
 ## Still unconfirmed
 

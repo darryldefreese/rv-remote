@@ -123,6 +123,12 @@ struct BatteryCard: View {
                     Text(model.text(model.id("batteryVoltage"))).font(.headline).monospacedDigit()
                     Text(model.text(model.id("batteryCurrent"))).font(.subheadline).monospacedDigit()
                         .foregroundStyle(.secondary)
+                    Text(model.alternator.powerText)
+                        .font(.subheadline)
+                        .monospacedDigit()
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
                 }
             }
             // Label on its own line, the value on one line underneath (same as the Power card's Shore row).
@@ -205,6 +211,16 @@ struct PowerCard: View {
                     Label("On battery", systemImage: "battery.100percent")
                         .font(.caption)
                         .foregroundStyle(.secondary)
+                    // House-bank net watts from EmpirBus V × I (channel 225 fallback).
+                    // Independent of the optional Pi solar readout below.
+                    if model.alternator.housePowerW != nil {
+                        Text(model.alternator.powerText)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .monospacedDigit()
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.7)
+                    }
                 }
             }
             if model.isOn(model.id("inverting")) {
