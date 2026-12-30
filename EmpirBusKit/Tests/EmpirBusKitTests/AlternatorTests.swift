@@ -71,12 +71,43 @@ final class AlternatorTests: XCTestCase {
         XCTAssertEqual(AlternatorSnapshot.formatCurrent(-12.3), "-12.3 A")
         let watts = AlternatorSnapshot.netHousePowerW(voltage: 53.6, current: 37.5, reportedPowerW: nil)!
         XCTAssertEqual(watts, 2010, accuracy: 0.1)
-        XCTAssertEqual(AlternatorSnapshot.formatPower(watts), "+2.0 kW")
+        XCTAssertEqual(AlternatorSnapshot.formatPower(watts), "+2,010 W")
         let high = AlternatorSnapshot.netHousePowerW(voltage: 53.6, current: 44.6, reportedPowerW: nil)!
         XCTAssertEqual(high, 2390.56, accuracy: 0.1)
-        XCTAssertEqual(AlternatorSnapshot.formatPower(high), "+2.4 kW")
+        XCTAssertEqual(AlternatorSnapshot.formatPower(high), "+2,391 W")
         XCTAssertEqual(AlternatorSnapshot.formatPower(850), "+850 W")
         XCTAssertEqual(AlternatorSnapshot.formatPower(-420), "-420 W")
+    }
+
+    func testFormatPowerChargingDischargingZeroAndMissing() {
+        XCTAssertEqual(AlternatorSnapshot.formatPower(250), "+250 W")
+        XCTAssertEqual(AlternatorSnapshot.formatPower(1240), "+1,240 W")
+        XCTAssertEqual(AlternatorSnapshot.formatPower(-111), "-111 W")
+        XCTAssertEqual(AlternatorSnapshot.formatPower(0), "0 W")
+        XCTAssertEqual(AlternatorSnapshot.formatPower(0.4), "0 W")
+        XCTAssertEqual(AlternatorSnapshot.formatPower(-0.4), "0 W")
+        XCTAssertEqual(AlternatorSnapshot.formatPower(nil), "—")
+        XCTAssertEqual(AlternatorSnapshot.formatPower(.nan), "—")
+        XCTAssertEqual(AlternatorSnapshot.formatPower(.infinity), "—")
+        XCTAssertEqual(AlternatorSnapshot.formatPower(25_000), "+25,000 W")
+        XCTAssertEqual(AlternatorSnapshot.formatPower(-12_345), "-12,345 W")
+    }
+
+    func testNetHousePowerMissingVoltageOrCurrentFallsBackOrNil() {
+        XCTAssertNil(AlternatorSnapshot.netHousePowerW(voltage: nil, current: -2.1, reportedPowerW: nil))
+        XCTAssertNil(AlternatorSnapshot.netHousePowerW(voltage: 53.6, current: nil, reportedPowerW: nil))
+        XCTAssertNil(AlternatorSnapshot.netHousePowerW(voltage: nil, current: nil, reportedPowerW: nil))
+        XCTAssertEqual(
+            AlternatorSnapshot.netHousePowerW(voltage: 53.2, current: -2.086, reportedPowerW: nil)!,
+            -110.9752,
+            accuracy: 0.001
+        )
+        XCTAssertEqual(AlternatorSnapshot.formatPower(-110.9752), "-111 W")
+        // Channel 225 is used only when V or I is missing.
+        XCTAssertEqual(AlternatorSnapshot.netHousePowerW(voltage: nil, current: -2.1, reportedPowerW: -111), -111)
+        XCTAssertEqual(AlternatorSnapshot.formatPower(
+            AlternatorSnapshot.netHousePowerW(voltage: 53.6, current: 0, reportedPowerW: 12)
+        ), "0 W")
     }
 
     func testStatusChargingWhenOffShoreAndNetCurrentPositive() {
@@ -93,7 +124,7 @@ final class AlternatorTests: XCTestCase {
         XCTAssertEqual(snap.flowLabel, "Net charge")
         XCTAssertEqual(snap.rpmText, "720 rpm")
         XCTAssertEqual(snap.currentText, "+37.5 A")
-        XCTAssertEqual(snap.powerText, "+2.0 kW")
+        XCTAssertEqual(snap.powerText, "+2,010 W")
         XCTAssertTrue(snap.engineRunning)
         XCTAssertEqual(snap.detailCaption, "House battery net")
     }

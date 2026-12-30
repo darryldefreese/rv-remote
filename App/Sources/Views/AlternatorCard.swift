@@ -35,7 +35,7 @@ struct AlternatorCard: View {
                     metricColumn(
                         title: "House",
                         primary: voltageText(snap.houseVoltage),
-                        secondary: snap.currentText
+                        secondary: houseCurrentAndPower(snap)
                     )
                 }
             }
@@ -106,6 +106,15 @@ struct AlternatorCard: View {
         return String(format: "%.1f V", volts)
     }
 
+    /// Engine-off House column: current and net watts on one line, e.g. "-2.1 A · -111 W".
+    private func houseCurrentAndPower(_ snap: AlternatorSnapshot) -> String {
+        let current = snap.currentText
+        let power = snap.powerText
+        if current == "—" { return power }
+        if power == "—" { return current }
+        return "\(current) · \(power)"
+    }
+
     private func shoreCaption(_ snap: AlternatorSnapshot) -> String {
         snap.shorePresent ? "Shore connected" : "Off shore"
     }
@@ -116,6 +125,11 @@ struct AlternatorCard: View {
             parts.append(snap.flowLabel)
             parts.append(snap.powerText)
             parts.append(snap.currentText)
+        }
+        parts.append("House")
+        parts.append(voltageText(snap.houseVoltage))
+        if !snap.engineRunning {
+            parts.append(houseCurrentAndPower(snap))
         }
         return parts.joined(separator: ", ")
     }

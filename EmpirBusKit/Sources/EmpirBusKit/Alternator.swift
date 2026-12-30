@@ -269,13 +269,27 @@ public struct AlternatorSnapshot: Equatable, Sendable {
         return String(format: "%.1f A", amps)
     }
 
+    /// Whole watts with a charge/discharge sign: "+1,240 W", "-111 W", "0 W".
+    /// Values that round to zero are shown as "0 W" (no sign). Missing readings are "—".
     public static func formatPower(_ watts: Double?) -> String {
         guard let watts, watts.isFinite else { return "—" }
-        let sign = watts > 0.5 ? "+" : ""
-        if abs(watts) >= 1000 {
-            return String(format: "%@%.1f kW", sign, watts / 1000.0)
+        let roundedWatts = watts.rounded()
+        guard roundedWatts >= Double(Int.min), roundedWatts <= Double(Int.max) else { return "—" }
+        let rounded = Int(roundedWatts)
+        if rounded == 0 { return "0 W" }
+        let grouped = groupedWholeNumber(abs(rounded))
+        return rounded > 0 ? "+\(grouped) W" : "-\(grouped) W"
+    }
+
+    /// Thousands separators for whole-watt (and similar) readouts, locale-independent.
+    public static func groupedWholeNumber(_ value: Int) -> String {
+        let digits = String(abs(value))
+        var grouped = ""
+        for (index, character) in digits.reversed().enumerated() {
+            if index > 0 && index % 3 == 0 { grouped.append(",") }
+            grouped.append(character)
         }
-        return String(format: "%@%.0f W", sign, watts)
+        return String(grouped.reversed())
     }
 
     private static func converted(
