@@ -160,7 +160,7 @@ public enum RowVisibility {
     ) -> Bool {
         guard hideUninstalled else { return true }
         if optionOff { return false }
-        // `requires` (e.g. Turbo needs 72, Electric needs 90) follows the raw 0x80 bit.
+        // `requires` (e.g. Turbo needs 72) follows the raw 0x80 bit.
         if requiredState?.unavailable == true { return false }
         // Charger AC Input: follow shore (251), ignore the row's own flapping 0x80 bit.
         if requiresShore { return shorePresent }

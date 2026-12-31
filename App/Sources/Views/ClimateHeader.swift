@@ -32,6 +32,9 @@ struct ClimateHeader: View {
                     VStack(alignment: .trailing, spacing: 2) {
                         Text([tl.mode, tl.activity].compactMap { $0 }.joined(separator: " · "))
                             .foregroundStyle(tl.working ? Color.orange : Color.secondary)
+                        if let hint = tl.hint {
+                            Text(hint).font(.caption).foregroundStyle(Color.secondary)
+                        }
                         if !tl.extras.isEmpty {
                             Text(tl.extras.joined(separator: " · ")).font(.caption).foregroundStyle(Color.secondary)
                         }

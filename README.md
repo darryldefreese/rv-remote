@@ -18,7 +18,7 @@ heartbeat every 4 s. That fits Starlink Standby Mode (up to 500 kbps) easily.
 
 | Path | What |
 |---|---|
-| `EmpirBusKit/` | Swift package with all protocol logic (frames, commands, status decoding, session/heartbeat, reconnect, config loader + cache, state cache, catalog). Unit-tested: `cd EmpirBusKit && swift test` (137 tests). |
+| `EmpirBusKit/` | Swift package with all protocol logic (frames, commands, status decoding, session/heartbeat, reconnect, config loader + cache, state cache, catalog). Unit-tested: `cd EmpirBusKit && swift test` (145 tests). |
 | `EmpirBusKit/Sources/rvctl` | Command-line client built on the same code: `swift run rvctl --host 192.168.1.100:8888` |
 | `App/` | Native SwiftUI iOS 17 / Mac Catalyst app (tabs, Home dashboard, Info.plist, entitlements, bundled Grech profile) |
 | `project.yml` | XcodeGen spec that generates `RVRemote.xcodeproj` |
@@ -151,8 +151,10 @@ add `App/RVRemote.entitlements` as the Code Signing Entitlements file, and in th
   Lights** (on when any interior light is actually on, "3 on"; switching it sends All Interior
   ON or OFF), **Raise All Blinds / Lower All Blinds**, and the awning. When the Timberline is
   on, the Inside card adds e.g. "Timberline · Diesel · Burner on" (flame turns orange only
-  when the burner or element is actually on); the Climate tab header shows the same plus
-  Heater / Hot water priority. Tap a card to jump to its tab. Pull down to reconnect.
+  when the burner or element is actually on). Electric / Diesel + Electric count as running
+  from status 83 / 84 even when 30 A shore (channel 90) is unavailable; off shore the card
+  adds "Burns diesel until on 30 A". The Climate tab header shows the same plus Heater /
+  Hot water priority. Tap a card to jump to its tab. Pull down to reconnect.
 * The app connects when opened and **disconnects when backgrounded** (no background traffic).
   Last-known values show immediately; a small capsule at the bottom says when you're offline
   and how old the values are.
@@ -203,8 +205,9 @@ unknown. Keep holds short. The same rows appear on the Home Seating card and und
 ### What gets hidden
 
 Like the Garmin screen, the app hides a control when the controller marks it *unavailable*
-(status bit 0x80). Examples: the Timberline **Electric** modes when you aren't on 30 A shore
-power, the A/C fan speed and swing while the A/C is off, solar readings with no sun. It also
+(status bit 0x80). Examples: the A/C fan speed and swing while the A/C is off, solar readings
+with no sun. Timberline **Electric** and **Diesel + Electric** stay listed off 30 A shore
+power: the heater accepts those modes anytime and burns diesel until 30 A is present. It also
 hides options whose OEM flag is off and sensors with placeholder readings (water heater
 temperature 3.7 K, charger temperature 255). Turn off Settings ▸ Hide Uninstalled Options to
 see everything.

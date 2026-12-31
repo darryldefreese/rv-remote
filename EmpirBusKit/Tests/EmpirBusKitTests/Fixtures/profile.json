@@ -270,7 +270,7 @@
         {
           "name": "Timberline Heat",
           "symbol": "flame.fill",
-          "footer": "Electric modes need 30 A shore power; the controller hides them otherwise.",
+          "footer": "Electric and Diesel + Electric can be selected anytime. They burn diesel until the coach is on 30 A shore power.",
           "channels": [
             {
               "id": 80,
@@ -288,15 +288,13 @@
               "id": 78,
               "name": "Electric",
               "role": "mode",
-              "status": 83,
-              "requires": 90
+              "status": 83
             },
             {
               "id": 79,
               "name": "Diesel + Electric",
               "role": "mode",
-              "status": 84,
-              "requires": 90
+              "status": 84
             },
             {
               "id": 87,

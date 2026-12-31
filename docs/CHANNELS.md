@@ -91,14 +91,14 @@ No exterior/outside air temperature channel exists in this config.
 | 67 | Turbo (+requires 72) | button | Fan Trubo: Premier | toggle | 0 |
 | 75 | Swing | switch | Swing Button | toggle | 0 |
 
-**Timberline Heat** · Electric modes need 30 A shore power; the controller hides them otherwise.
+**Timberline Heat** · Electric and Diesel + Electric can be selected anytime. They burn diesel until the coach is on 30 A shore power.
 
 | id | name | role | signal-info name | ct | format |
 |---|---|---|---|---|---|
 | 80 | Off (+status 81) | mode | Off | toggle | 0 |
 | 77 | Diesel (+status 82) | mode | Diesel | toggle | 0 |
-| 78 | Electric (+status 83) (+requires 90) | mode | Electric | toggle | 0 |
-| 79 | Diesel + Electric (+status 84) (+requires 90) | mode | Both | toggle | 0 |
+| 78 | Electric (+status 83) | mode | Electric | toggle | 0 |
+| 79 | Diesel + Electric (+status 84) | mode | Both | toggle | 0 |
 | 87 | Heater | switch | Zone 1 Room Heat On/Off | toggle | 0 |
 | 95 | Hot Water Priority | switch | Hot Water Priority | toggle | 0 |
 | 114 | Water Temperature | sensor | Water Heater Water Temp | sensor | 22 |
@@ -328,7 +328,7 @@ No exterior/outside air temperature channel exists in this config.
 ## What the 2026-11-30 capture settled (tools/capture-2026-11-30.ndjson, 181 s)
 
 - Subscribe: one type-96 list of all 298 ids returned a full status dump; every channel reported; families matched signal-info `channelType` for all 298.
-- Status bit 0x80 (unavailable) is how the Garmin screen hides things: 90 Timberline Electric (off 30 A), 44/45 D/S Front Shade (OEM option 142 off), A/C fan buttons 72/73/66/69 and Swing 75 while the A/C is off. Controls, modes, cycles, and fan-speed layers follow that bit immediately. Sensor readings (tanks, battery, time remaining, voltages) that were available hide only after 60 s of continuous unavailability so a short 0x80 flap does not blink the row. Calling for Cool/Heat (184/185) stay visible in Air Conditioner and show as off when unavailable.
+- Status bit 0x80 (unavailable) is how the Garmin screen hides things: 90 Timberline Electric availability (off 30 A), 44/45 D/S Front Shade (OEM option 142 off), A/C fan buttons 72/73/66/69 and Swing 75 while the A/C is off. Controls, modes, cycles, and fan-speed layers follow that bit immediately. Sensor readings (tanks, battery, time remaining, voltages) that were available hide only after 60 s of continuous unavailability so a short 0x80 flap does not blink the row. Calling for Cool/Heat (184/185) stay visible in Air Conditioner and show as off when unavailable. Timberline Electric (78) and Diesel + Electric (79) stay listed when 90 is unavailable: the heater accepts those modes anytime and burns diesel until 30 A is present.
 - Fan speeds are display layers: exactly one of 54/51/52/53 (MaxxAir) and 73/66/69 (A/C fan) is available at a time = current speed. 76 also reports the A/C fan as 0 off / 1 low / 2 high / 3 auto (×1000).
 - MaxxAir lid: 56/57 blink ~3 Hz while the lid moves; 60 is available (not on) during the transition.
 - Lights 7–9 (momentary family) hold their status on/off, so the status is a real on/off state. 10 Compartment wasn't operated.
@@ -341,14 +341,14 @@ No exterior/outside air temperature channel exists in this config.
 - Home 'Interior Lights': channels 1 (All Interior ON) and 2 (All Interior OFF) never report on. The toggle shows the real state from the interior lights (7/8/9 own bit, dimmers via buttons 6/12/14/18/27), which all went on at 24.5 s and off at 26.5 s in the capture.
 - Timberline (Diesel pressed at ~149 s, off at ~170 s): command 89 and feedback 82 Diesel went on (81 Off went off) and back; 86 Heater Mode 0→1; 87 Zone 1 and 88 followed Zone 1; 95 followed Hot Water Priority. 80 (the Off command channel) stayed on throughout, so the app reads mode from feedback 81–84, not 77–80. 115 Burner On stayed unavailable and 117 Burner Standby stayed off the whole time (117 is not shown in the app) (diesel was on only ~21 s), 116/118 Element never changed (90 unavailable). Water temps 113/114 were placeholders.
 
-- Charger AC Input 231/232/233 were steadily available in this capture (~123 V, ~2 A, 60.3 Hz) because shore was connected (251 ATS Line 1 Voltage ~123 V, never unavailable; 245 "Generator vs Shore Status" stayed on). Off shore, build 6 flickered ~1 s on / 1 s off; build 7 (3 s hide grace) became ~3 s on / 1 s off — inferred as a short available pulse about every 4 s, with hide firing at lastAvailableAt+3 s, not as a debounce-state reset. The app now shows 231/232/233 and AC Passthrough 241 only when shore is present (251 > 60 V, with hysteresis; same signal as the Home Power Shore row). Their own 0x80 bit is ignored for visibility. The Systems indicator formerly labelled "Generator / Shore" (245) is labelled "Shore" (this coach has no generator). Home Power Shore is always shown; "Unplugged" and "On battery" when under 60 V; "—" when there is no reading.
+- Charger AC Input 231/232/233 were steadily available in this capture (~123 V, ~2 A, 60.3 Hz) because shore was connected (251 ATS Line 1 Voltage ~123 V, never unavailable; 245 "Generator vs Shore Status" stayed on). Off shore, build 6 flickered ~1 s on / 1 s off; build 7 (3 s hide grace) became ~3 s on / 1 s off — inferred as a short available pulse about every 4 s, with hide firing at lastAvailableAt+3 s, not as a debounce-state reset. The app now shows 231/232/233 and AC Passthrough 241 only when shore is present (251 > 60 V, with hysteresis; same signal as the Home Power Shore row). Their own 0x80 bit is ignored for visibility. The Systems indicator formerly labelled "Generator / Shore" (245) is labelled "Shore" (this coach has no generator). Home Power Shore is always shown; "Off" and "On battery" when under 60 V; "—" when there is no reading.
 - MultiPlus DC 205/206 is one net current at the battery (charging or inverter draw, one direction at a time). It excludes solar and DC loads. The coach labels both "Charger Output." The rows stay visible in both modes and are relabelled from the same 251 shore gate: "Charger Output Voltage" / "Charger Output Current" when shore is present, "Inverter Draw Voltage" / "Inverter Draw Current" when unplugged.
 
 ## What the live engine-on capture settled (ARCO Zeus on Garmin NMEA 2000)
 
 - 104 Engine RPM is format 19, scaled ×1000 on the wire: raw 716250–729875 = 716–730 rpm at idle; 0 or unavailable when the engine is off. Systems ▸ Secondary Alternator shows this as integer rpm (e.g. 720 rpm) and does not use the Raspberry Pi / Rover API.
 - 105 Charge Current and 106 Charge Voltage stayed at placeholder values (1059.9 A / 2634.2 V) even while the engine was running and charging. The app keeps 105/106 hidden and never displays those placeholders.
-- House battery current 219 and voltage 218 showed live net charging while idling: +37.5 A to +44.6 A at 53.6 V, about 2.0–2.4 kW into the 51.2 V house bank. Home Battery, Home Power (when unplugged), Systems Battery Power, and the Alternator card show net watts from those Garmin channels (V × I, with channel 225 as fallback).
+- House battery current 219 and voltage 218 showed live net charging while idling: +37.5 A to +44.6 A at 53.6 V, about 2.0–2.4 kW into the 51.2 V house bank. The Alternator card uses those Garmin channels for net charge / draw.
 
 ## Still unconfirmed
 
@@ -357,4 +357,4 @@ No exterior/outside air temperature channel exists in this config.
 - Awning 34/35 and blinds never moved during the capture (later confirmed on the coach: the tap behaviour, and that Master 111/112 moves all blinds), so it is unknown whether their status shows movement. The app treats ON, blinking, or started-from-the-app-in-the-last-2-minutes as moving. There are no Stop buttons: tapping the moving direction again stops it (awning: OFF to that direction; blinds: the same press again).
 - What the Garmin screen sends to start/stop the awning and blinds (no browser HAR yet): app sends action 3 / 5 for the awning, press+release for blinds.
 - 224 DC load watts (÷100) and 134 solar watts (÷1000) scaling are best guesses.
-- 78/79 (Electric, Both) are assumed to depend on 90's availability; their own status didn't show the 0x80 bit.
+- 78/79 (Electric, Both) stay listed when 90 is unavailable. The heater accepts those modes off 30 A shore and burns diesel until 30 A is present; running state comes from feedback 81–84, not command channels 77–80.
