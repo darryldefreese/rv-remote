@@ -98,7 +98,7 @@ struct ClimateCard: View {
                 Label(tl.summary, systemImage: tl.working ? "flame.fill" : "flame")
                     .font(.caption)
                     .foregroundStyle(tl.working ? Color.orange : Color.secondary)
-                    .lineLimit(2)
+                    .lineLimit(3)
                     .accessibilityLabel(tl.summary + (tl.extras.isEmpty ? "" : ", " + tl.extras.joined(separator: ", ")))
             }
         }

@@ -102,7 +102,7 @@ L += ["### Dashboard keys\n", ", ".join("`%s`=%d" % kv for kv in prof.get("dashb
       for k, u in (prof.get("units") or {}).items()] + ["",
       "## What the 2026-11-30 capture settled (tools/capture-2026-11-30.ndjson, 181 s)\n",
       "- Subscribe: one type-96 list of all 298 ids returned a full status dump; every channel reported; families matched signal-info `channelType` for all 298.",
-      "- Status bit 0x80 (unavailable) is how the Garmin screen hides things: 90 Timberline Electric (off 30 A), 44/45 D/S Front Shade (OEM option 142 off), A/C fan buttons 72/73/66/69 and Swing 75 while the A/C is off. Controls, modes, cycles, and fan-speed layers follow that bit immediately. Sensor readings (tanks, battery, time remaining, voltages) that were available hide only after 60 s of continuous unavailability so a short 0x80 flap does not blink the row. Calling for Cool/Heat (184/185) stay visible in Air Conditioner and show as off when unavailable.",
+      "- Status bit 0x80 (unavailable) is how the Garmin screen hides things: 90 Timberline Electric availability (off 30 A), 44/45 D/S Front Shade (OEM option 142 off), A/C fan buttons 72/73/66/69 and Swing 75 while the A/C is off. Controls, modes, cycles, and fan-speed layers follow that bit immediately. Sensor readings (tanks, battery, time remaining, voltages) that were available hide only after 60 s of continuous unavailability so a short 0x80 flap does not blink the row. Calling for Cool/Heat (184/185) stay visible in Air Conditioner and show as off when unavailable. Timberline Electric (78) and Diesel + Electric (79) stay listed when 90 is unavailable: the heater accepts those modes anytime and burns diesel until 30 A is present.",
       "- Fan speeds are display layers: exactly one of 54/51/52/53 (MaxxAir) and 73/66/69 (A/C fan) is available at a time = current speed. 76 also reports the A/C fan as 0 off / 1 low / 2 high / 3 auto (×1000).",
       "- MaxxAir lid: 56/57 blink ~3 Hz while the lid moves; 60 is available (not on) during the transition.",
       "- Lights 7–9 (momentary family) hold their status on/off, so the status is a real on/off state. 10 Compartment wasn't operated.",
@@ -129,7 +129,7 @@ L += ["### Dashboard keys\n", ", ".join("`%s`=%d" % kv for kv in prof.get("dashb
       "- Awning 34/35 and blinds never moved during the capture (later confirmed on the coach: the tap behaviour, and that Master 111/112 moves all blinds), so it is unknown whether their status shows movement. The app treats ON, blinking, or started-from-the-app-in-the-last-2-minutes as moving. There are no Stop buttons: tapping the moving direction again stops it (awning: OFF to that direction; blinds: the same press again).",
       "- What the Garmin screen sends to start/stop the awning and blinds (no browser HAR yet): app sends action 3 / 5 for the awning, press+release for blinds.",
       "- 224 DC load watts (÷100) and 134 solar watts (÷1000) scaling are best guesses.",
-      "- 78/79 (Electric, Both) are assumed to depend on 90's availability; their own status didn't show the 0x80 bit."]
+      "- 78/79 (Electric, Both) stay listed when 90 is unavailable. The heater accepts those modes off 30 A shore and burns diesel until 30 A is present; running state comes from feedback 81–84, not command channels 77–80."]
 (ROOT / "docs/CHANNELS.md").write_text("\n".join(L) + "\n")
 print("wrote docs/CHANNELS.md")
 sys.exit(1 if errors else 0)

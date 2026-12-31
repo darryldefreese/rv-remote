@@ -119,10 +119,11 @@ final class ConfigTests: XCTestCase {
         XCTAssertEqual(seating.items.map(\.pairedButton), [108, 47, 49])
         XCTAssertEqual(seating.items.map(\.labels), [["Up", "Down"], ["Out", "In"], ["Out", "In"]])
         XCTAssertEqual(items.first { $0.id == 107 }?.role, .hold)
-        // fan speeds are cycle rows; Timberline electric modes need channel 90
+        // fan speeds are cycle rows; Timberline electric modes stay available off 30 A shore
         XCTAssertEqual(items.first { $0.id == 50 }?.options?.map(\.id), [54, 51, 52, 53])
         XCTAssertEqual(items.first { $0.id == 72 }?.options?.map(\.name), ["Auto", "Low", "High"])
-        XCTAssertEqual(items.first { $0.id == 78 }?.requires, 90)
+        XCTAssertNil(items.first { $0.id == 78 }?.requires)
+        XCTAssertNil(items.first { $0.id == 79 }?.requires)
         XCTAssertTrue(items.first { $0.id == 60 }!.activeWhenAvailable)
         XCTAssertEqual(profile.units?["71"], ProfileUnit(scale: 1000, unit: "°F"))
         // Timberline modes read their feedback channels

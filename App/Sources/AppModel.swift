@@ -496,7 +496,8 @@ final class AppModel {
     /// Visibility, mirroring what the Garmin screen shows (capture 2026-11-30):
     /// - OEM option flag OFF = not installed (142 "D/S Front Shade" OFF and its 44/45 report unavailable).
     /// - A channel reporting the 0x80 "unavailable" bit is hidden by the Garmin screen
-    ///   (e.g. 90 Timberline Electric off 30 A shore, A/C fan buttons while the A/C is off).
+    ///   (e.g. A/C fan buttons while the A/C is off). Channel 90 is 30 A shore availability;
+    ///   Timberline Electric / Diesel + Electric stay listed either way.
     ///   Sensor readings that were available hide only after 60 s of continuous
     ///   unavailability (tanks, battery, time remaining, voltages). Controls, modes,
     ///   cycles, and fan-speed layers follow the 0x80 bit immediately.
@@ -504,8 +505,8 @@ final class AppModel {
     ///   line voltage 251 (shore present), ignoring their own 0x80 flap when unplugged.
     /// - `alwaysVisible`: Calling for Cool/Heat (184/185) stay listed and show as off
     ///   when the 0x80 bit is set or the A/C is off.
-    /// - `requires`: hide unless that channel is available (Electric heat modes need 90;
-    ///   Turbo needs 72). Instant, no sensor grace.
+    /// - `requires`: hide unless that channel is available (Turbo needs 72). Instant, no
+    ///   sensor grace. Timberline Electric / Diesel + Electric do not require 90.
     /// - Sensors with a placeholder value (water temperature 3.7 K) are hidden.
     func isVisible(_ item: CatalogItem) -> Bool {
         RowVisibility.isVisible(

@@ -33,8 +33,8 @@ public struct ProfileChannel: Codable, Equatable, Sendable {
     public var labels: [String]?
     /// cycle: the display channels, in order
     public var options: [ProfileOption]?
-    /// Hide this row unless that channel reports *available* (no 0x80 bit). E.g. the
-    /// Timberline "Electric" modes require 90, which is unavailable off 30 A shore power.
+    /// Hide this row unless that channel reports *available* (no 0x80 bit). E.g. Turbo
+    /// requires 72 (the A/C fan-speed layer).
     public var requires: Int?
     /// Alternate `name` shown when shore is not present (ATS line voltage, channel 251).
     /// The row stays visible; only the label changes. Used for MultiPlus 205/206

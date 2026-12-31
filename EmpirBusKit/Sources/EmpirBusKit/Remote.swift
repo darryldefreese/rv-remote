@@ -149,14 +149,18 @@ public struct MotorMemory {
 
 /// Timberline state from real status only (capture 2026-11-30): mode = feedback 82 Diesel /
 /// 83 Electric / 84 Both (81 Off); working = 115 Burner On, 116 Element On. (117 Burner
-/// Standby is deliberately not shown.) Electric/Element ignored while 90 is unavailable (not on 30 A shore power).
+/// Standby is deliberately not shown.) Command channels 77–80 are toggle family and can
+/// latch, so they never decide running. Channel 90 is 30 A shore availability: Electric and
+/// Diesel + Electric still run off shore (the heater burns diesel until 30 A is present).
 public struct TimberlineStatus: Equatable, Sendable {
     public var mode: String?          // "Diesel", "Electric", "Diesel + Electric"
     public var activity: String?      // "Burner on", "Element on"
     public var extras: [String]       // "Heater", "Hot water priority"
+    /// "Burns diesel until on 30 A" when Electric / Diesel + Electric is active and 90 is unavailable.
+    public var hint: String?
     public var working: Bool { activity == "Burner on" || activity == "Element on" }
     /// e.g. "Timberline · Diesel · Burner on"
-    public var summary: String { (["Timberline"] + [mode, activity].compactMap { $0 }).joined(separator: " · ") }
+    public var summary: String { (["Timberline"] + [mode, activity, hint].compactMap { $0 }).joined(separator: " · ") }
 
     /// nil when off (81) and nothing is burning or heating.
     public static func from(states: [Int: ChannelState], dashboard: [String: Int]) -> TimberlineStatus? {
@@ -164,18 +168,26 @@ public struct TimberlineStatus: Equatable, Sendable {
             guard let id = dashboard[key], let st = states[id] else { return false }
             return st.on == true && !st.unavailable
         }
-        let electricOK = dashboard["timberlineElectricAvailable"].map { states[$0]?.unavailable != true } ?? true
-        let mode: String? = (electricOK && lit("timberlineBoth")) ? "Diesel + Electric"
-            : (electricOK && lit("timberlineElectric")) ? "Electric"
-            : lit("timberlineDiesel") ? "Diesel" : nil
+        // Mode feedback 81–84: the on-bit is the running state. Do not require 90, and do
+        // not read command channels 77–80.
+        func modeOn(_ key: String) -> Bool {
+            guard let id = dashboard[key], let st = states[id] else { return false }
+            return st.on == true
+        }
+        let mode: String? = modeOn("timberlineBoth") ? "Diesel + Electric"
+            : modeOn("timberlineElectric") ? "Electric"
+            : modeOn("timberlineDiesel") ? "Diesel" : nil
         let activity: String? = lit("timberlineBurnerOn") ? "Burner on"
-            : (electricOK && lit("timberlineElementOn")) ? "Element on"
+            : lit("timberlineElementOn") ? "Element on"
             : nil
         guard mode != nil || activity != nil else { return nil }
         var extras: [String] = []
         if lit("timberlineZone1") { extras.append("Heater") }
         if lit("timberlineHotWater") { extras.append("Hot water priority") }
-        return TimberlineStatus(mode: mode, activity: activity, extras: extras)
+        let electricMode = mode == "Electric" || mode == "Diesel + Electric"
+        let shoreElectricUnavailable = dashboard["timberlineElectricAvailable"].flatMap { states[$0] }?.unavailable == true
+        let hint = (electricMode && shoreElectricUnavailable) ? "Burns diesel until on 30 A" : nil
+        return TimberlineStatus(mode: mode, activity: activity, extras: extras, hint: hint)
     }
 }
 
